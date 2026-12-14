@@ -4,7 +4,7 @@ Evidence-backed shopping recommendations with human-confirmed cart mutations.
 
 > Agent recommends. Buyer decides. Shopify completes checkout.
 
-Status: M1 in progress, with a runnable fixture foundation shell. The complete
+Status: M1 in progress, with fixture catalog, planning, and evidence UI. The complete
 shopping behavior and release acceptance targets below are not implemented. See
 [execution state](execution/state.md) for accepted evidence and remaining work.
 

@@ -14,7 +14,7 @@ export default function Home() {
           <h1 id="home-title">Good choices.<br /><span>Grounded in proof.</span></h1>
           <p className="hero-intro">A shopping companion built around clear evidence and decisions that stay yours.</p>
           <a className="button-link" href="/catalog">Explore the catalog <span aria-hidden="true">↓</span></a>
-          <p className="quiet-note">Synthetic products. No store connection required.</p>
+          <p><a href="/plan">Find considered alternatives →</a></p><p className="quiet-note">Synthetic products. No store connection required.</p>
         </div>
         <aside className="principle-card" aria-labelledby="principle-title">
           <div className="card-topline"><span>THE PROOF CART PRINCIPLE</span><span aria-hidden="true">01 / 03</span></div>
@@ -28,7 +28,7 @@ export default function Home() {
         <div className="section-heading"><p className="eyebrow">Built with care, in the open</p><h2 id="status-title">A catalog you can explore.</h2><p>Search and compare synthetic products. Cart actions are still in development.</p></div>
         <dl className="status-grid">
           <div><dt><span className="status-number">01</span>Local preview</dt><dd><span className="status-tag">Available now</span><p>This page is served locally, using no store credentials or remote product data.</p></dd></div>
-          <div><dt><span className="status-number">02</span>Evidence-led discovery</dt><dd><span className="status-tag planned">In development</span><p>Search, product details, comparisons, and fact evidence are available. Recommendations are still in development.</p></dd></div>
+          <div><dt><span className="status-number">02</span>Evidence-led discovery</dt><dd><span className="status-tag planned">In development</span><p>Search, product details, comparisons, and fact evidence are available. Sourced alternatives and proposal previews are available.</p></dd></div>
           <div><dt><span className="status-number">03</span>Buyer-controlled checkout</dt><dd><span className="status-tag planned">In development</span><p>Cart actions and checkout handoff are not available in this preview.</p></dd></div>
         </dl>
       </section>

@@ -1,5 +1,4 @@
 import {render, screen, within} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import {createMemoryRouter, RouterProvider} from 'react-router';
 import {describe, expect, it, vi} from 'vitest';
 import {compareSubmission, parseSelection, readProducts, searchCatalog} from '../../app/features/catalog/catalog-ui.server';
@@ -79,18 +78,18 @@ describe('fact components', () => {
     render(<ProductFacts product={product} snapshot={value} />);
     const blue = within(screen.getByRole('region', {name: 'Blue variant'}));
     expect(blue.getByText('USD 19.999')).toBeVisible();
-    const disclosure = blue.getByText('Evidence for price');
-    disclosure.focus(); await userEvent.keyboard('{Enter}');
-    // jsdom does not implement keyboard activation of details; disclosure content is verified through its native semantic container.
-    expect(disclosure.closest('details')).toHaveTextContent('proof-cart-demo:v1:variant:cup-blue:price');
-    expect(disclosure.closest('details')).toHaveTextContent('1970-01-01T00:00:01.000Z');
+    const disclosure = blue.getByRole('button', {name: 'Evidence for price'});
+    expect(disclosure).toHaveAttribute('type', 'button');
+    // Native dialog behavior is verified in the dedicated drawer and browser tests.
+    expect(disclosure.parentElement).toHaveTextContent('proof-cart-demo:v1:variant:cup-blue:price');
+    expect(disclosure.parentElement).toHaveTextContent('1970-01-01T00:00:01.000Z');
   });
   it('shows unknown facts and fails closed when known fact has no matching evidence', async () => {
     const value = await snapshot('price-unknown');
     render(<ProductFacts product={value.observation.products[0]!} snapshot={value} />);
     expect(screen.getAllByText('Unknown · missing').length).toBeGreaterThan(1);
     expect(screen.queryByText(/^USD/)).not.toBeInTheDocument();
-    render(<dl><FactView label="Unsupported" fact={{status: 'known', evidenceId: 'absent', value: 'FORGED'}} snapshot={value} format={text => text} /></dl>);
+    render(<dl><FactView subject={{kind: 'product', id: 'fixture:product:price-unknown'}} fieldPath="specifications.material" label="Unsupported" fact={{status: 'known', evidenceId: 'absent', value: 'FORGED'}} snapshot={value} format={text => text} /></dl>);
     expect(screen.getByText('Unknown · evidence unavailable')).toBeVisible();
     expect(screen.queryByText('FORGED')).not.toBeInTheDocument();
   });

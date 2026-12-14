@@ -1,21 +1,21 @@
 # Storefront catalog adapter
 
 PC-04 supplies a server-only read adapter and generated query types. No live shop
-has been accessed or verified. Catalog routes are not wired yet: the runnable
-application remains the fixture foundation shell. Import this factory only from
-server code when implementing those routes; never serialize its configuration.
+has been accessed or verified. Catalog and planning routes use fixture data;
+live adapter routing is not enabled. Import this factory only from server code
+when adding live integration; never serialize its configuration.
 
 ## Version and code generation
 
 Requests explicitly target Storefront API `2026-04`, matching the schema and base
-types bundled with pinned Hydrogen `2026.4.5`. This is a supported stable version,
-not the latest `2026-07`; Shopify's [version schedule](https://shopify.dev/docs/api/usage/versioning)
+types bundled with pinned Hydrogen `2026.4.5`. Shopify's
+[version schedule](https://shopify.dev/docs/api/usage/versioning)
 lists support through April 16, 2027. Recheck support before a release. A response
 must identify exactly `2026-04` in `X-Shopify-API-Version`; silent version fallback
 is rejected.
 
 `npm run codegen` uses `@shopify/hydrogen-codegen` 0.3.3, GraphQL Code Generator
-CLI 7.4.1, and GraphQL 16.13.1 against the installed local schema, with no shop or
+CLI 7.4.6, and GraphQL 16.13.1 against the installed local schema, with no shop or
 network introspection. `npm run codegen:check` regenerates and compares the tracked
 declarations byte-for-byte. CI fails on drift. Generated variables type-check
 transport inputs; parsed mapper outputs are checked against generated result

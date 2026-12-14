@@ -1,14 +1,14 @@
 # Planned architecture
 
 Status: fixture catalog routes, typed read adapters, evidence snapshots, and
-data-only proposals are implemented. Deterministic planning is a tested domain
-service; recommendation UI and confirmation execution remain planned. The [charter](charter.md) defines
+data-only proposals are implemented. Deterministic planning is connected to a
+structured form and evidence drawers; confirmation execution remains planned. The [charter](charter.md) defines
 product scope and stable invariants.
 
 ## Implemented foundation
 
 `server.ts` rejects unsupported methods before invoking React Router, admits only
-bounded same-origin urlencoded comparison POSTs, validates
+bounded same-origin urlencoded comparison and planning POSTs, validates
 fixture configuration, and gives loaders a minimal typed context. The public
 loader emits an explicit field allowlist. Hydrogen supplies the Vite plugin,
 React Router preset, nonce provider, and Oxygen worker integration; React Router's

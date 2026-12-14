@@ -2,12 +2,12 @@ import * as build from 'virtual:react-router/server-build';
 import {createRequestHandler} from 'react-router';
 import {ConfigurationError, createLoadContext, type RuntimeEnvironment} from './app/lib/config.server';
 import {rejectUnsupportedMethod} from './app/lib/request-policy.server';
-import {isComparisonForm, prepareComparisonForm} from './app/lib/form-request.server';
+import {isReadOnlyForm, prepareReadOnlyForm} from './app/lib/form-request.server';
 
 export default {
   async fetch(request: Request, env: RuntimeEnvironment): Promise<Response> {
-    if (isComparisonForm(request)) {
-      const prepared = await prepareComparisonForm(request);
+    if (isReadOnlyForm(request)) {
+      const prepared = await prepareReadOnlyForm(request);
       if (prepared instanceof Response) return prepared;
       request = prepared;
     } else {

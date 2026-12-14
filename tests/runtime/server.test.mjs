@@ -94,6 +94,29 @@ async function checkComparisonAction(base, signal) {
   } finally {agent.destroy();}
 }
 
+async function checkPlanningAction(base, signal) {
+  const body = Buffer.from('query=cup&currency=USD&quantity=2');
+  for (const framing of ['length', 'chunked']) {
+    const result = await new Promise((resolve, reject) => {
+      const headers = {origin: base, 'content-type': 'application/x-www-form-urlencoded',
+        ...(framing === 'length' ? {'content-length': body.length} : {'transfer-encoding': 'chunked'})};
+      const request = http.request(`${base}/plan`, {method: 'POST', headers, signal}, response => {
+        let text = '';
+        response.setEncoding('utf8'); response.on('data', chunk => {text += chunk;});
+        response.once('error', reject);
+        response.once('end', () => resolve({status: response.statusCode, text}));
+      });
+      request.once('error', reject);
+      request.setTimeout(10_000, () => request.destroy(new Error('Planning request timed out.')));
+      request.write(body.subarray(0, 11)); request.end(body.subarray(11));
+    });
+    assert.equal(result.status, 200);
+    assert.ok(result.text.includes('USD 39.998'));
+    assert.ok(result.text.includes('Proposal only. No cart has been changed.'));
+    assert.ok(!result.text.includes('RUNTIME_ENV_SECRET_MARKER'));
+  }
+}
+
 async function withServer(command, port, mode, signal, check) {
   await assertFreePort(port);
   signal.throwIfAborted();
@@ -184,6 +207,7 @@ for (const [name, command, port] of [['production preview', ['preview'], 4187], 
       await missing.text();
       await checkRejectedStreams(base, context.signal);
       await checkComparisonAction(base, context.signal);
+      await checkPlanningAction(base, context.signal);
     });
     assert.ok(!output.includes('URL_QUERY_SECRET_MARKER'));
     assert.ok(!output.includes('RUNTIME_ENV_SECRET_MARKER'));

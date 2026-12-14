@@ -1,8 +1,9 @@
 # Local development
 
-Proof Cart currently implements a fixture-only Hydrogen/React Router SSR shell.
-It has a home page, an error boundary, and a direct-route 404. Catalog search,
-evidence, recommendations, cart actions, and checkout are still future work.
+Proof Cart implements a fixture-only Hydrogen/React Router storefront with
+catalog search, detail, comparison, deterministic planning, and evidence dialogs.
+Cart actions and checkout are still future work. A typed Storefront catalog
+adapter exists with offline contract checks; live routing is not enabled.
 
 ## Start the credential-free preview
 
@@ -75,6 +76,11 @@ screenshots, JSON output, and an HTML report are retained locally in ignored
 logs are separate from Playwright's output directory so browser startup cannot
 clear them.
 
+Application CI uses Ubuntu 24.04, supported by the pinned Playwright 1.58.2
+dependency installer. The floating `ubuntu-latest` runner moved to Ubuntu 26.04
+and failed before browser installation on December 14; pinning the supported
+host keeps the full runtime and browser checks enabled.
+
 These checks establish only the foundation behavior they exercise. They do not
 establish catalog evidence coverage, mutation safety, release-level keyboard
 coverage, live Storefront behavior, or the v0.1 performance/accessibility targets.
@@ -95,22 +101,22 @@ Storefront/MCP forwarding; creating a fake commerce client just to satisfy that
 handler would weaken this fixture-only boundary. The actual Hydrogen/Oxygen
 build and SSR tools remain in use.
 
-Verified against official package metadata on 2026-09-04:
+Baseline established September 4; security graph refreshed against official package metadata on December 14, 2026:
 
 | Component | Pinned baseline | Rationale |
 | --- | --- | --- |
 | Hydrogen | 2026.4.5 | Stable package with React Router peer range `~7.16.0`. |
-| React Router and its dev tools | 7.18.3 | Explicit security compatibility exception to Hydrogen's declared `~7.16.0` peer range; see below. |
+| React Router and its dev tools | 7.18.7 | Explicit security compatibility exception to Hydrogen's declared `~7.16.0` peer range; see below. |
 | React and React DOM | 18.3.1 | Match the official skeleton workspace catalog and Hydrogen's supported React range without an invalid resize-observer peer graph. |
-| Vite | 8.2.2 | Supported by Hydrogen and Mini Oxygen. |
-| Mini Oxygen | 4.2.2 | Official Vite dev/preview support without Shopify CLI account or telemetry setup. |
+| Vite | 8.4.3 | Supported by Hydrogen and Mini Oxygen. |
+| Mini Oxygen | 4.4.0 | Official Vite dev/preview support without Shopify CLI account or telemetry setup. |
 | TypeScript | 5.9.3 | Strict compiler; unchecked indexed access and exact optional properties enabled. |
-| Vitest / Testing Library | 5.0.0 / 16.3.3 | Real unit and component tests; jsdom 27.4.0 supports the local Node baseline. |
+| Vitest / Testing Library | 5.1.2 / 16.3.3 | Real unit and component tests; jsdom 27.4.0 supports the local Node baseline. |
 | Playwright | 1.58.2 | Downloadable stable browser-test baseline; registry-advertised 1.63.0 had a missing dependency tarball during setup. |
-| ESLint / TypeScript ESLint | 9.39.5 / 8.69.0 | Compatible with JSX accessibility plugin 6.10.2, which has not declared ESLint 10 support. ESLint 9 is deprecated upstream; reevaluate the lint stack before release. |
+| ESLint / TypeScript ESLint | 9.39.5 / 8.75.0 | Compatible with JSX accessibility plugin 6.10.2, which has not declared ESLint 10 support. ESLint 9 is deprecated upstream; reevaluate the lint stack before release. |
 
 Sources: [Hydrogen metadata](https://registry.npmjs.org/@shopify/hydrogen/2026.4.5),
-[Mini Oxygen metadata](https://registry.npmjs.org/@shopify/mini-oxygen/4.2.2),
+[Mini Oxygen metadata](https://registry.npmjs.org/@shopify/mini-oxygen/4.4.0),
 [official Mini Oxygen Vite implementation](https://github.com/Shopify/hydrogen/blob/2a2738ba20487ccc07006815fe40e93b24cb5f08/packages/mini-oxygen/src/vite/plugin.ts),
 and [Node release index](https://nodejs.org/dist/index.json).
 
@@ -118,28 +124,32 @@ Every direct dependency is exact-pinned and the transitive graph is locked.
 The initial unmodified React Router 7.16.0 graph had a framework-mode
 [denial-of-service advisory](https://github.com/advisories/GHSA-chx6-hx7r-mcp5).
 The manifest overrides Hydrogen's router/dev peers to the explicitly selected
-7.18.3 security patch baseline. This is a compatibility exception, not a
+7.18.7 security patch baseline. This is a compatibility exception, not a
 claim that Shopify officially supports a wider peer range.
 
-Additional security overrides keep Mini Oxygen 4.2.2 while selecting its
-`undici` 7.29.1 and `body-parser` 1.20.6, and Miniflare's `undici` 6.28.1,
-`ws` 8.21.3, and Youch's `cookie` 0.7.2. `qs` is pinned to 6.16.0. Miniflare's
-Undici 5-to-6 override crosses a major version and therefore requires the actual
-dev/preview worker checks; static dependency resolution is insufficient.
+Mini Oxygen 4.4.0 uses Miniflare 4.20260730.0, removing the obsolete runtime's
+vulnerable Zod 3 dependency. Scoped security overrides select Miniflare's
+`undici` 7.30.2, `ws` 8.23.0, and `sharp` 0.35.5; `qs` is pinned to 6.16.3.
+The former body-parser, Undici 6, and Youch cookie overrides are removed.
+Hydrogen codegen uses scoped `@graphql-tools/utils` 12.0.3 and lodash 4.18.1;
+graphql-config uses minimatch 11.0.10. The utils 10-to-12 and minimatch 10-to-11
+overrides are compatibility exceptions, verified by consumer exports and exact
+offline generated-type parity. Runtime migration requires actual dev/preview
+worker checks; static dependency resolution is insufficient.
 Reevaluate and remove overrides as upstream packages adopt compatible fixes.
 
 Update related framework packages together in a scoped change, recheck official
 peer ranges, regenerate the lockfile, and run all checks above. Do not force
 an incompatible major upgrade to suppress package-manager warnings. Record
 security findings and limitations honestly; no dependency-security acceptance
-is claimed solely from installing a lockfile. No GraphQL operations exist yet,
-so Storefront API versioning and GraphQL code generation belong to the adapter
-increment.
+is claimed solely from installing a lockfile. Storefront operations use the
+2026-04 schema bundled with Hydrogen 2026.4.5; `npm run codegen:check` verifies
+the checked-in types offline. See [the adapter contract](storefront.md).
 
 ## Request and data boundary
 
 GET and HEAD enter the application router. POST is accepted only for `/compare`
-and `/compare.data`: the worker requires an exact same-origin Origin header,
+and `/compare.data`, plus `/plan` and `/plan.data`: the worker requires an exact same-origin Origin header,
 urlencoded UTF-8 content, and a complete body of at most 64 KiB within five
 seconds. Other methods/routes retain HTTP 405. The comparison action only
 validates product selection and refreshes catalog facts; it grants no cart
@@ -147,8 +157,9 @@ permission and persists no state. Public loaders never spread environment values
 context, tokens, or exceptions. Framework errors and Mini Oxygen request logging
 remain fixed/disabled to keep supplied URL, body, and environment values out.
 
-Mini Oxygen 4.2.2's Node-to-web conversion only forwards bodies with a
-Content-Length header. `scripts/request-body-bridge.ts` now buffers complete
+The body bridge was introduced for Mini Oxygen 4.2.2's incomplete chunked-body
+forwarding. It is retained through the 4.4.0 runtime migration to enforce the
+same bounded transport contract. `scripts/request-body-bridge.ts` buffers complete
 Content-Length or chunked requests within 64 KiB/five seconds, then re-enters the
 Connect middleware stack with a fresh readable carrying the exact decoded bytes
 and normalized Content-Length. It rejects incomplete, oversized, slow, and
