@@ -1,8 +1,10 @@
 # Deterministic shopping planner
 
 The PC-06 planner is a server-side, read-only domain service. Its output is data,
-not approval to change a cart. UI integration follows in the evidence/planning
-slice; the existing catalog routes do not invoke it yet.
+not approval to change a cart. The `/plan` page submits structured preferences to
+the server, presents each alternative and its proposal, and links to comparison.
+Both `/plan` and React Router's `/plan.data` action endpoint use the same bounded,
+same-origin form policy as comparison. Neither endpoint can mutate a cart.
 
 ## Intent and alternatives
 

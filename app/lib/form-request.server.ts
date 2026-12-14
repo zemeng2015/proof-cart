@@ -2,22 +2,22 @@ const MAX_FORM_BYTES = 65_536;
 const BODY_TIMEOUT_MS = 5_000;
 
 function failure(status: number): Response {
-  return new Response('The comparison request could not be accepted.', {
+  return new Response('The form request could not be accepted.', {
     status,
     headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'},
   });
 }
 
-export function isComparisonForm(request: Request): boolean {
-  return request.method === 'POST' && ['/compare', '/compare.data'].includes(new URL(request.url).pathname);
+export function isReadOnlyForm(request: Request): boolean {
+  return request.method === 'POST' && ['/compare', '/compare.data', '/plan', '/plan.data'].includes(new URL(request.url).pathname);
 }
 
-/** Read-only comparison forms still have an explicit origin, type, and body boundary.
+/** Read-only comparison and planning forms still have an explicit origin, type, and body boundary.
  * This is not buyer approval authority and does not enable any commerce writes.
  */
-export async function prepareComparisonForm(request: Request): Promise<Request | Response> {
+export async function prepareReadOnlyForm(request: Request): Promise<Request | Response> {
   const url = new URL(request.url);
-  if (!isComparisonForm(request)) return failure(405);
+  if (!isReadOnlyForm(request)) return failure(405);
   if (request.headers.get('Origin') !== url.origin) return failure(403);
   if (!/^application\/x-www-form-urlencoded(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get('Content-Type') ?? '')) return failure(415);
   const declared = request.headers.get('Content-Length');

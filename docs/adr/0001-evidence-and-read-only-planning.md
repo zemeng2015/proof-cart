@@ -1,7 +1,7 @@
 # ADR 0001: Evidence-backed facts and read-only planning
 
 - Status: accepted; catalog/evidence/planner services implemented and tested.
-  Recommendation UI and complete release verification remain pending.
+  Recommendation UI is implemented; complete release verification remains pending.
 - Scope: M1 and later changes to catalog, evidence, and planner behavior.
 - Invariants: INV-01, INV-02, INV-03.
 

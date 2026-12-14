@@ -47,9 +47,9 @@ test('unknown, unavailable, zero, and fractional price remain distinct with evid
   await page.goto(`/products/${product('ceramic-cup')}`);
   const blue = page.getByRole('region', {name: 'Blue variant'});
   await expect(blue.getByText('USD 19.999')).toBeVisible();
-  await blue.getByText('Evidence for price').click();
+  await blue.getByRole('button', {name: 'Evidence for price'}).click();
   await expect(blue.getByText('proof-cart-demo:v1:variant:cup-blue:price')).toBeVisible();
-  await expect(blue.locator('details[open]').getByText('Synthetic fixture · proof-cart-demo · v1')).toBeVisible();
+  await expect(blue.getByRole('dialog').getByText('Synthetic fixture · proof-cart-demo · v1')).toBeVisible();
 });
 
 test('keyboard search, detail, evidence disclosure and comparison work without a pointer', async ({page}) => {
@@ -64,7 +64,7 @@ test('keyboard search, detail, evidence disclosure and comparison work without a
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', {level: 1})).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByText('Evidence for material')).toBeFocused();
+  await expect(page.getByRole('button', {name: 'Evidence for material'})).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByText('proof-cart-demo:v1:product:ceramic-cup:specifications.material')).toBeVisible();
   await page.keyboard.press('Enter');

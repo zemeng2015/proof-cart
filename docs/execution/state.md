@@ -1,6 +1,6 @@
 # Execution state
 
-Updated: 2026-09-10
+Updated: 2026-12-14
 
 ## Long-term objective
 
@@ -27,12 +27,14 @@ The long-running development goal is active. Repository creation is only M0.
   with independent review and passing Linux CI. See the [verification record](acceptance-pc04.md).
 - PC-05: accepted and merged through [PR #13](https://github.com/zemeng2015/proof-cart/pull/13),
   with independent review and passing Linux CI. See [verification](acceptance-pc05.md).
-- PC-06: strict intent, bounded read-only tools, deterministic alternatives and
-  fixed evaluations implemented on `codex/pc06-planner`. Independent review and
-  local checks pass: 306 tests, 97.09% aggregate branches, 26 intent and 18
-  adversarial evaluations. See [verification](acceptance-pc06.md). Remote checks
-  must pass before merge; planner UI integration remains PC-07.
-- PC-07, PC-08 and M2/M3: not implemented; no release is claimed.
+- PC-06: accepted and merged through [PR #14](https://github.com/zemeng2015/proof-cart/pull/14),
+  with independent review and passing Linux CI. See [verification](acceptance-pc06.md).
+- PC-07: planning form, proposal previews, and bound evidence drawers implemented
+  on `codex/pc07-evidence-ui`. Functional local checks and independent review passed.
+  The December 14 dependency audit reports 41 vulnerabilities (including two
+  critical); dependency repair and renewed local/remote checks gate merge.
+  See [verification](acceptance-pc07.md).
+- PC-08 and M2/M3: not implemented; no release is claimed.
 - Repository: https://github.com/zemeng2015/proof-cart (public; verified).
 - Default/integration branch: `main`; later feature branches use `codex/`.
 
@@ -67,9 +69,9 @@ fresh public-clone demo, and passing Linux CI. No live-store or release acceptan
 
 ## Next bounded work
 
-[PC-07](https://github.com/zemeng2015/proof-cart/issues/7): after PC-06 remote
-checks and merge, connect structured shopping intent, recommendations and proposal
-review to the UI, with an accessible evidence drawer and exact provenance mapping.
+[PC-08](https://github.com/zemeng2015/proof-cart/issues/8): after PC-07 remote
+checks and merge, rehearse the complete M1 fixture slice, record its acceptance
+evidence and limitations, and address any failed gates before tagging M1.
 Live Storefront verification remains unresolved.
 
 Historical PC-02 checks were retained under `.local/proposal-*.log`:

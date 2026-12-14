@@ -139,7 +139,7 @@ increment.
 ## Request and data boundary
 
 GET and HEAD enter the application router. POST is accepted only for `/compare`
-and `/compare.data`: the worker requires an exact same-origin Origin header,
+and `/compare.data`, plus `/plan` and `/plan.data`: the worker requires an exact same-origin Origin header,
 urlencoded UTF-8 content, and a complete body of at most 64 KiB within five
 seconds. Other methods/routes retain HTTP 405. The comparison action only
 validates product selection and refreshes catalog facts; it grants no cart
