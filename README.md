@@ -10,14 +10,13 @@ It is not affiliated with or endorsed by Shopify.
 
 ## Status
 
-**M2 in development.** Search synthetic products, inspect
-variant facts and their evidence, and compare up to three products. The application
-uses SSR, loaders, and a read-only comparison form action. Fixture and typed
-Storefront adapters exist; live mode is not connected to the routes yet.
-The Plan page accepts structured preferences and shows up to three alternatives,
-exact proposal subtotals, unknowns, and sourced reasons. Evidence drawers expose
-the observed values and provenance. The fixture cart has separate confirmations for adding lines and requesting a checkout link. See the [planner contract](docs/planner.md).
-No live-store or release claim is made.
+Search the catalog, inspect variant evidence and compare up to three products.
+The planner shows sourced recommendations, exact proposal subtotals and missing
+facts. Adding lines and requesting a checkout link each require buyer confirmation.
+
+The credential-free fixture runs locally. The [Storefront preview](docs/live-integration.md)
+uses the same routes with the official Shopify API and a durable SQLite cart ledger.
+A real development-store checkout handoff is pending for v0.1.0.
 
 Follow the [roadmap](docs/roadmap.md), [execution state](docs/execution/state.md),
 and [GitHub issues](https://github.com/zemeng2015/proof-cart/issues).

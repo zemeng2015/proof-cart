@@ -2,7 +2,7 @@ import type {RuntimeConfig} from './config.server';
 
 export type PublicShell = Readonly<{
   name: 'Proof Cart';
-  mode: 'fixture';
+  mode: RuntimeConfig['mode'];
   stage: 'foundation';
 }>;
 

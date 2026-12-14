@@ -25,7 +25,10 @@
     "test:ledger": "node --test --experimental-test-coverage --test-coverage-include=scripts/live-cart-ledger.mjs --test-coverage-branches=85 tests/runtime/ledger.test.mjs",
     "test:runtime": "node --test tests/runtime/server.test.mjs",
     "codegen": "graphql-codegen --config codegen.ts",
-    "codegen:check": "node scripts/check-codegen.mjs"
+    "codegen:check": "node scripts/check-codegen.mjs",
+    "build:storefront": "node scripts/build-live.mjs",
+    "demo:storefront": "node scripts/demo-live.mjs",
+    "test:storefront-host": "node --test tests/runtime/live-host.test.mjs"
   },
   "dependencies": {
     "@shopify/hydrogen": "2026.4.5",

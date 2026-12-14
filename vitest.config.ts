@@ -10,7 +10,7 @@ export default defineConfig({
     clearMocks: true,
     coverage: {
       provider: 'v8',
-      include: ['app/features/catalog/**/*.ts', 'app/features/cart/**/*.ts', 'app/features/planner/**/*.ts', 'app/lib/form-request.server.ts', 'app/lib/request-policy.server.ts'],
+      include: ['scripts/live-authority.ts', 'scripts/live-services.ts', 'app/features/catalog/**/*.ts', 'app/features/cart/**/*.ts', 'app/features/planner/**/*.ts', 'app/lib/form-request.server.ts', 'app/lib/request-policy.server.ts'],
       exclude: ['app/features/catalog/domain.ts', '**/*.generated.d.ts'],
       reporter: ['text', 'json', 'json-summary', 'lcov'],
       reportsDirectory: 'coverage',

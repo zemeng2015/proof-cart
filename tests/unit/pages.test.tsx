@@ -6,10 +6,10 @@ import {RouteError} from '../../app/components/route-error';
 
 describe('foundation page', () => {
   it('renders an honest accessible preview without shopping actions', () => {
-    render(<Home />);
+    render(<Home {...({loaderData: {live: false}} as Parameters<typeof Home>[0])} />);
     expect(screen.getByRole('heading', {level: 1})).toHaveTextContent('Good choices.Grounded in proof.');
     expect(screen.getByRole('link', {name: /Explore the catalog/})).toHaveAttribute('href', '/catalog');
-    expect(screen.getByText(/Cart actions and checkout handoff are not available/)).toBeVisible();
+    expect(screen.getByText(/Confirm a fixture cart addition/)).toBeVisible();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
   });

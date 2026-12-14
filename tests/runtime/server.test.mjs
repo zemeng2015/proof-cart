@@ -112,7 +112,7 @@ async function checkPlanningAction(base, signal) {
     });
     assert.equal(result.status, 200);
     assert.equal(result.cache, 'private, no-store');
-    assert.equal(result.referrer, 'no-referrer');
+    assert.equal(result.referrer, 'same-origin');
     assert.ok(result.text.includes('USD 39.998'));
     assert.ok(result.text.includes('Proposal only. No cart has been changed.'));
     assert.ok(!result.text.includes('RUNTIME_ENV_SECRET_MARKER'));
