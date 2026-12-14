@@ -97,3 +97,20 @@ The mocked tests establish mapping, boundary, and error behavior only. Live
 permissions, actual query cost, shop localization, and real catalog responses
 remain unverified until authorized development-store access is supplied. There is
 no approval, cart mutation, payment, or checkout capability in this adapter.
+
+## Verify reads against an authorized development store
+
+Use a published test product whose variant is visible on the Storefront sales
+channel. Supply PRIVATE_STOREFRONT_SHOP and PRIVATE_STOREFRONT_API_TOKEN in the
+server process environment. Set PROOF_CART_LIVE_QUERY to its search term and
+PROOF_CART_LIVE_READ to 1, then run:
+
+```sh
+npm run verify:storefront-read
+```
+
+The opt-in test exercises the actual catalog adapter through search, product
+detail and variant reads. It validates all three returned evidence snapshots,
+merchant and API version. Missing configuration fails the test. Standard
+fixture CI does not run this network test. Record its redacted pass/fail output
+when a development store is available.

@@ -5,6 +5,11 @@ export default {
   overwrite: true,
   pluckConfig,
   generates: {
+    './app/features/cart/storefront-cart.generated.d.ts': {
+      preset,
+      schema: getSchema('storefront'),
+      documents: ['./app/features/cart/storefront-operations.ts'],
+    },
     './app/features/catalog/storefront.generated.d.ts': {
       preset,
       schema: getSchema('storefront'),
