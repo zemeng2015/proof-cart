@@ -42,6 +42,8 @@ jobs:
         run: npm run lint
       - name: Unit, component, and domain coverage checks
         run: npm run test:coverage
+      - name: Verify durable cart operations across SQLite connections
+        run: npm run test:ledger
       - name: Build SSR worker and browser bundle
         run: npm run build
         env:

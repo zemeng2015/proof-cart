@@ -19,8 +19,10 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "verify:storefront-read": "vitest run --config vitest.live.config.ts",
     "test:eval": "vitest run tests/unit/planner-evals.test.ts",
     "test:e2e": "playwright test",
+    "test:ledger": "node --test --experimental-test-coverage --test-coverage-include=scripts/live-cart-ledger.mjs --test-coverage-branches=85 tests/runtime/ledger.test.mjs",
     "test:runtime": "node --test tests/runtime/server.test.mjs",
     "codegen": "graphql-codegen --config codegen.ts",
     "codegen:check": "node scripts/check-codegen.mjs"

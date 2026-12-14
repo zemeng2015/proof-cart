@@ -35,7 +35,7 @@ The long-running development goal is active. Repository creation is only M0.
   graph passed audit on Windows and in [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49323388567).
 - PC-08 passed independent review and [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49325206875) and merged in [PR #16](https://github.com/zemeng2015/proof-cart/pull/16). See the [M1 rehearsal](acceptance-pc08.md).
 - M1 was tagged [v0.0.1](https://github.com/zemeng2015/proof-cart/tree/v0.0.1) at the reviewed rehearsal merge.
-- PC-09 commercial revalidation passed independent review and [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49326125504) and merged in [PR #17](https://github.com/zemeng2015/proof-cart/pull/17). PC-10 integrates the two confirmations with the fixture cart.
+- PC-09 commercial revalidation passed independent review and [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49326125504) and merged in [PR #17](https://github.com/zemeng2015/proof-cart/pull/17). PC-10 integrated the two confirmations with the fixture cart in [PR #18](https://github.com/zemeng2015/proof-cart/pull/18). Linux CI passed.
 - Repository: https://github.com/zemeng2015/proof-cart (public; verified).
 - Default/integration branch: `main`; later feature branches use `codex/`.
 
@@ -70,7 +70,7 @@ fresh public-clone demo, and passing Linux CI. No live-store or release acceptan
 
 ## Next bounded work
 
-The next M2 slice implements and tests the commercial facts comparison described in [ADR 0003](../adr/0003-cart-review-and-operation-binding.md). Live Storefront validation still requires an authorized development store.
+PC-11 supplies an offline-tested Storefront cart service and a single-host durable operation ledger. [Live integration](../live-integration.md) describes the remaining server wiring and real store acceptance.
 
 Historical PC-02 checks were retained under `.local/proposal-*.log`:
 124 tests across nine files, typecheck, lint, and coverage pass. Pinned additions
