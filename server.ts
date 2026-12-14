@@ -20,7 +20,7 @@ async function serve(request: Request, getContext: () => RouterContextProvider):
     if (['/plan', '/plan.data', '/cart', '/cart.data'].includes(new URL(request.url).pathname)) {
       const privateResponse = new Response(response.body, response);
       privateResponse.headers.set('Cache-Control', 'private, no-store');
-      privateResponse.headers.set('Referrer-Policy', 'no-referrer');
+      privateResponse.headers.set('Referrer-Policy', 'same-origin');
       return privateResponse;
     }
     return response;

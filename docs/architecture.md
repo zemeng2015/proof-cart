@@ -12,7 +12,7 @@ and form size and time limits. The browser receives a bounded public projection.
 An HTTP-only secure session cookie binds opaque choices to server-owned
 proposals. The read-only planner receives the catalog port. Only the cart
 authority has access to the mutation transport. Cart and planning responses
-use private, no-store caching and suppress referrers.
+use private, no-store caching and suppress cross-origin referrers.
 
 ## Components and trust boundaries
 

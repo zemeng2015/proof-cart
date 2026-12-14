@@ -10,7 +10,7 @@ export const meta: Route.MetaFunction = () => [{title: 'Find considered alternat
 export const headers: Route.HeadersFunction = ({actionHeaders}) => {
   const result = new Headers(actionHeaders);
   result.set('Cache-Control', 'no-store');
-  result.set('Referrer-Policy', 'no-referrer');
+  result.set('Referrer-Policy', 'same-origin');
   return result;
 };
 export function loader({context}: Route.LoaderArgs) {return {live: context.get(commerceContext)?.planner.source.kind === 'storefront'};}

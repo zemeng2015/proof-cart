@@ -6,7 +6,7 @@ import {cartForms} from '../features/cart/cart-ui.server';
 
 import {EvidenceTime} from '../components/evidence/evidence-time';
 
-const responseHeaders = {'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'};
+const responseHeaders = {'Cache-Control': 'no-store', 'Referrer-Policy': 'same-origin'};
 export const headers: Route.HeadersFunction = () => responseHeaders;
 export const meta: Route.MetaFunction = () => [{title: 'Review your cart — Proof Cart'}];
 

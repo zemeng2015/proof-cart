@@ -28,7 +28,7 @@ export function createCartForms(authority: Pick<ReturnType<typeof createFixtureA
   function publish(request: Request, plan: Plan) {
     const time = now();
     purge(time);
-    const headers = new Headers({'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'});
+    const headers = new Headers({'Cache-Control': 'no-store', 'Referrer-Policy': 'same-origin'});
     const handles: Record<string, string> = {};
     let key = sessionFrom(request);
     let session = sessions.get(key);
