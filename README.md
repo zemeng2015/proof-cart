@@ -24,6 +24,15 @@ and [GitHub issues](https://github.com/zemeng2015/proof-cart/issues).
 Accepted foundation: [PC-01 verification](docs/execution/acceptance-pc01.md).
 The [M1 rehearsal](docs/execution/acceptance-pc08.md) covers a fresh public clone, the keyboard shopping journey and two Lighthouse measurements.
 
+## Fixture walkthrough
+
+Watch the [100-second captioned demo](media/proof-cart-fixture.mp4) to see
+how missing inventory stops an addition and how two cups reach an estimated
+USD 39.998 cart total. A second buyer confirmation produces the synthetic
+checkout link.
+
+![A shopper inspects cup price evidence, confirms the fixture cart, and requests a checkout link](media/proof-cart-fixture.gif)
+
 ## Three principles
 
 - **Facts:** every displayed price, availability, specification, and recommendation
