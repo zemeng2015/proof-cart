@@ -29,13 +29,12 @@ The long-running development goal is active. Repository creation is only M0.
   with independent review and passing Linux CI. See [verification](acceptance-pc05.md).
 - PC-06: accepted and merged through [PR #14](https://github.com/zemeng2015/proof-cart/pull/14),
   with independent review and passing Linux CI. See [verification](acceptance-pc06.md).
-- PC-07: planning form, proposal previews, and bound evidence drawers implemented
-  on `codex/pc07-evidence-ui`. Functional local checks and independent review passed.
-  The December 14 dependency audit initially reported 41 vulnerabilities
-  (including two critical); the repaired graph now reports zero. Renewed
-  local/remote compatibility checks gate merge.
-  See [verification](acceptance-pc07.md).
-- PC-08 and M2/M3: not implemented; no release is claimed.
+- PC-07 merged in [PR #15](https://github.com/zemeng2015/proof-cart/pull/15).
+  Evidence dialogs and read-only planning passed independent review, 374 unit
+  checks, five worker tests, and 17 Chromium tests. The repaired dependency
+  graph passed audit on Windows and in [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49323388567).
+- PC-08 completed the [local M1 rehearsal](acceptance-pc08.md). Linux CI gates integration.
+- M2 cart confirmation and M3 release proof remain open.
 - Repository: https://github.com/zemeng2015/proof-cart (public; verified).
 - Default/integration branch: `main`; later feature branches use `codex/`.
 
@@ -70,8 +69,8 @@ fresh public-clone demo, and passing Linux CI. No live-store or release acceptan
 
 ## Next bounded work
 
-[PC-08](https://github.com/zemeng2015/proof-cart/issues/8): after PC-07 remote
-checks and merge, rehearse the complete M1 fixture slice, record its acceptance
+[PC-08](https://github.com/zemeng2015/proof-cart/issues/8): with PC-07 remote
+checks and merge complete, rehearse the complete M1 fixture slice, record its acceptance
 evidence and limitations, and address any failed gates before tagging M1.
 Live Storefront verification remains unresolved.
 
