@@ -42,7 +42,7 @@ passed. CI archives the browser, runtime, coverage and evaluation output.
 
 - [x] Credential-free clean clone and fixture journey measured.
 - [x] Local type, build, unit, runtime, accessibility and browser checks recorded.
-- [ ] Verify Linux CI and independent review on the rehearsal revision before tagging v0.0.1.
+- [x] Independent review and [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49325206875) passed on rehearsal revision 3466291.
 
 Live Storefront verification, cart execution, two buyer confirmations, and
 checkout handoff require subsequent milestones.
