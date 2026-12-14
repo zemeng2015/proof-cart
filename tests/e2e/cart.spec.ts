@@ -124,3 +124,20 @@ test('a completed handoff cannot be replayed to recover a transient checkout URL
   expect(replay.status).toBe(409);
   expect(replay.text).not.toContain('https://proof-cart.example');
 });
+
+test('a read-only cart refresh replaces the checkout confirmation without adding merchandise', async ({page}) => {
+  await review(page);
+  await page.getByRole('button', {name: 'Confirm addition to fixture cart'}).click();
+  await expect(page.getByRole('heading', {name: 'Review your updated cart'})).toBeVisible();
+  const previous = await page.locator('input[name=token]').inputValue();
+  await page.goto('/cart');
+  await page.getByRole('button', {name: 'Review current cart'}).click();
+  await expect(page.getByRole('heading', {name: 'Review your updated cart'})).toBeVisible();
+  await expect(page.getByRole('list', {name: 'Current cart lines'})).toContainText('Quantity 1');
+  await expect(page.locator('.proposal-total')).toHaveText('USD 19.999');
+  const replaced = await postCart(page, 'action=handoff&token=' + previous);
+  expect(replaced.status).toBe(409);
+  await expect(page.getByRole('link', {name: 'Open fixture checkout'})).toHaveCount(0);
+  await page.getByRole('button', {name: 'Confirm checkout handoff'}).click();
+  await expect(page.getByRole('link', {name: 'Open fixture checkout'})).toBeVisible();
+});

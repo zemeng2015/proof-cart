@@ -20,10 +20,10 @@ references and line configuration digests are excluded. The source and retrieval
 time accompany the review. Unknown required inventory prevents a write.
 
 On Windows, typecheck, lint, build, 450 unit/component tests, five actual worker
-cases and 24 Chromium cases passed. Coverage was 972/1008 branches (96.42%).
-The six cart browser cases cover the complete keyboard journey, wrong session
+cases and 25 Chromium cases passed. Coverage was 972/1008 branches (96.42%).
+The seven cart browser cases cover the complete keyboard journey, wrong session
 and action, tampering and CSRF, duplicate confirmation, unknown inventory and
-checkout replay. Additional authority tests cover concurrent reservations,
+checkout replay and read-only refresh with token rotation. Additional authority tests cover concurrent reservations,
 expired tokens, stale cart recovery, uncertain outcomes and unsafe URLs.
 CI retains raw coverage, runtime, browser and evaluation artifacts.
 
