@@ -1,6 +1,8 @@
 import {createContext, RouterContextProvider} from 'react-router';
 
-export type RuntimeConfig = Readonly<{mode: 'fixture'}>;
+import {commerceContext, type CommerceServices} from './commerce-context.server';
+
+export type RuntimeConfig = Readonly<{mode: 'fixture' | 'storefront'}>;
 export type RuntimeEnvironment = Readonly<Record<string, unknown>>;
 
 export class ConfigurationError extends Error {
@@ -22,5 +24,12 @@ export const runtimeConfigContext = createContext<RuntimeConfig>();
 export function createLoadContext(env: RuntimeEnvironment): RouterContextProvider {
   const context = new RouterContextProvider();
   context.set(runtimeConfigContext, readRuntimeConfig(env));
+  return context;
+}
+
+export function createStorefrontContext(services: CommerceServices): RouterContextProvider {
+  const context = new RouterContextProvider();
+  context.set(runtimeConfigContext, {mode: 'storefront'});
+  context.set(commerceContext, services);
   return context;
 }

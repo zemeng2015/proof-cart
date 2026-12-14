@@ -45,12 +45,14 @@ jobs:
       - name: Verify durable cart operations across SQLite connections
         run: npm run test:ledger
       - name: Build SSR worker and browser bundle
-        run: npm run build
+        run: npm run build:storefront
         env:
           PRIVATE_STOREFRONT_API_TOKEN: PC01_SERVER_SECRET_MARKER
           VITE_PRIVATE_TEST: PC01_VITE_SECRET_MARKER
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Exercise the Storefront host with a synthetic provider and Chromium
+        run: npm run test:storefront-host
       - name: Verify runtime configuration and safe logs
         run: npm run test:runtime
       - name: Browser checks against production preview

@@ -60,7 +60,7 @@ describe('fixture cart form authority', () => {
     expect((await forms.submit(request(cookie, 'action=apply&token=' + token))).status).toBe(409);
     expect((await forms.submit(request(cookie, 'action=handoff&token=' + token))).status).toBe(200);
     expect((await forms.submit(request(cookie, 'action=refresh'))).status).toBe(409);
-    authority.refreshCart.mockResolvedValueOnce({stage: 'cart'});
+    authority.refreshCart.mockResolvedValueOnce({stage: 'cart', lines: []});
     expect((await forms.submit(request(cookie, 'action=refresh'))).status).toBe(200);
     authority.confirmCart.mockRejectedValueOnce(new Error('private provider payload'));
     expect(await forms.submit(request(cookie, 'action=apply&token=' + token))).toEqual({status: 503, view: {stage: 'error', code: 'unavailable'}});
@@ -68,6 +68,8 @@ describe('fixture cart form authority', () => {
 
   it('revokes prior choices on replanning and enforces proposal and session expiries', async () => {
     const {forms, cookie, handle, plan, advance, authority} = await setup();
+    forms.publish(request(cookie), {...plan, candidates: []});
+    expect((await forms.submit(request(cookie, 'action=review&handle=' + handle))).status).toBe(409);
     const next = forms.publish(request(cookie), plan);
     expect(next.headers.get('Set-Cookie')).toBeNull();
     await forms.submit(request(cookie, 'action=review&handle=' + handle));

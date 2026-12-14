@@ -1,29 +1,18 @@
-# Planned architecture
+# Architecture
 
-Status: fixture catalog routes, typed read adapters, evidence snapshots, and
-data-only proposals are implemented. Deterministic planning is connected to a
-structured form and evidence drawers; confirmation execution remains planned. The [charter](charter.md) defines
-product scope and stable invariants.
+The Hydrogen and React Router application serves the same catalog, comparison,
+planning and cart routes in its two modes. The Oxygen fixture has a synthetic
+catalog and an in-memory cart. The single-buyer Node preview injects a private
+Shopify Storefront adapter and a durable SQLite cart authority into the router
+context. Read the [local Storefront guide](live-integration.md) for the runtime
+boundary and restart behavior.
 
-## Implemented foundation
-
-`server.ts` rejects unsupported methods before invoking React Router, admits only
-bounded same-origin urlencoded comparison and planning POSTs, validates
-fixture configuration, and gives loaders a minimal typed context. The public
-loader emits an explicit field allowlist. Hydrogen supplies the Vite plugin,
-React Router preset, nonce provider, and Oxygen worker integration; React Router's
-handler is called directly to avoid instantiating a Storefront client or implicit
-forwarding endpoints. The production CSP allows local resources and nonce-bearing
-scripts. Framework error messages and request logging exclude arbitrary details.
-
-The credential-free routes have SSR, hydration, safe error recovery, a skip link,
-and responsive styles. They read synthetic catalog facts through the validated
-catalog port; no cart or checkout calls exist. Comparison selection is represented
-by up to three unique product IDs in the URL. The fetcher removal action validates
-the form, re-reads the remaining products, and redirects to the canonical GET URL.
-It creates no session, persistence, or approval authority. Read [local development](development.md)
-for verified versions, compatibility exceptions, local transport limitations,
-and the actual test commands.
+Each POST to a comparison, planning or cart action passes a same-origin check
+and form size and time limits. The browser receives a bounded public projection.
+An HTTP-only secure session cookie binds opaque choices to server-owned
+proposals. The read-only planner receives the catalog port. Only the cart
+authority has access to the mutation transport. Cart and planning responses
+use private, no-store caching and suppress referrers.
 
 ## Components and trust boundaries
 
@@ -68,8 +57,7 @@ calls cart APIs. Shopify owns payment and order completion beyond the handoff.
 
 Prefer strict TypeScript, React Router server state, Zod validation, and small
 typed provider ports. Framework versions are pinned in the scaffold; verify the
-Storefront API version when implementing its adapter. No database, state
-framework, or agent framework is selected.
+Storefront API version when implementing its adapter. Live cart operation reservations use the single-host SQLite ledger.
 
 ## Facts, evidence, and planning
 

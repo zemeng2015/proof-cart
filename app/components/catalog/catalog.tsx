@@ -11,13 +11,13 @@ export function selectionUrl(path: string, selected: readonly string[], query?: 
   if (query) params.set('q', query);
   return `${path}${params.size ? `?${params}` : ''}`;
 }
-export function SearchForm({query = '', selected = []}: {query?: string; selected?: readonly string[]}) {
+export function SearchForm({query = '', selected = [], live = false}: {query?: string; selected?: readonly string[]; live?: boolean}) {
   const navigation = useNavigation();
   return <Form action="/catalog" method="get" className="search-form" role="search">
     {selected.map(id => <input key={id} type="hidden" name="productId" value={id} />)}
     <label htmlFor="catalog-query">Find something considered</label>
-    <div className="search-input-row"><input key={query} id="catalog-query" name="q" type="search" defaultValue={query} maxLength={256} placeholder="Try cup, bottle, or bag" /><button className="button-link" type="submit">Search</button></div>
-    <p role="status" className="quiet-note">{navigation.state !== 'idle' ? 'Loading product facts…' : 'Synthetic products for exploration. Nothing here can be purchased.'}</p>
+    <div className="search-input-row"><input key={query} id="catalog-query" name="q" type="search" defaultValue={query} maxLength={256} placeholder={live ? 'Search products' : 'Try cup, bottle, or bag'} /><button className="button-link" type="submit">Search</button></div>
+    <p role="status" className="quiet-note">{navigation.state !== 'idle' ? 'Loading product facts…' : 'Open a product to inspect its facts and sources.'}</p>
   </Form>;
 }
 export function FactView<T>({label, fact, snapshot, subject, fieldPath, format}: {label: string; fact: Fact<T>; snapshot: CatalogSnapshot; subject: EvidenceRecord['subject']; fieldPath: string; format: (value: T) => ReactNode}) {
@@ -36,7 +36,7 @@ export function ProductFacts({product, snapshot}: {product: Product; snapshot: C
 }
 export function ProductCard({product, snapshot, selected}: {product: Product; snapshot: CatalogSnapshot; selected: readonly string[]}) {
   const included = selected.includes(product.id);
-  return <article className="product-card"><p className="eyebrow">Synthetic catalog</p><h2><Link to={selectionUrl(`/products/${encodeURIComponent(product.id)}`, selected)}>{product.title}</Link></h2><ProductFacts product={product} snapshot={snapshot} />
+  return <article className="product-card"><p className="eyebrow">{snapshot.observation.source.kind === 'fixture' ? 'Synthetic catalog' : 'Shopify catalog'}</p><h2><Link to={selectionUrl(`/products/${encodeURIComponent(product.id)}`, selected)}>{product.title}</Link></h2><ProductFacts product={product} snapshot={snapshot} />
     {included ? <p className="selection-note">Selected for comparison</p> : selected.length >= 3 ? <p className="selection-note">Three products selected. Remove one to add another.</p> : <Link className="secondary-button" to={selectionUrl('/compare', [...selected, product.id])}>Compare {product.title}</Link>}
   </article>;
 }

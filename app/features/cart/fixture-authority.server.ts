@@ -44,7 +44,7 @@ const SESSION_TTL = 30 * MAX_AGE;
 const fail = (code: ErrorCode): Failure => Object.freeze({stage: 'error', code});
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
 
-function matchesSelection(proposal: CartProposal, snapshot: CatalogSnapshot, before: CartReviewInput) {
+export function matchesSelection(proposal: CartProposal, snapshot: CatalogSnapshot, before: CartReviewInput) {
   if (!same(snapshot.observation.source, before.source) || !same(snapshot.observation.context, before.context)) return false;
   const offered = snapshot.observation.products.flatMap(product => product.variants);
   return proposal.lines.every(line => {
@@ -56,7 +56,7 @@ function matchesSelection(proposal: CartProposal, snapshot: CatalogSnapshot, bef
   });
 }
 
-function eligibleCart(facts: CartObservation['facts']) {
+export function eligibleCart(facts: CartObservation['facts']) {
   if (!facts.lines.length) return false;
   const quantities = new Map<string, number>();
   for (const line of facts.lines) {
@@ -75,6 +75,39 @@ function eligibleCart(facts: CartObservation['facts']) {
 function summary(stage: Summary['stage'], lines: CartProposal['lines'], total: Money, subtotal: Money, observedAt: number, expiresAt: number): Summary {
   return Object.freeze({stage, token: crypto.randomUUID(), lines: Object.freeze(lines.map(
     ({variantId, quantity}) => Object.freeze({variantId, quantity}))), total: Object.freeze({...total}), subtotal: Object.freeze({...subtotal}), observedAt, expiresAt});
+}
+
+export function staleCartReview(changes: readonly CartReviewChange[], before: CartReviewInput, after: CartReviewInput): Failure {
+  const buyerChanges = changes.map((change): BuyerChange => {
+    const {scope, field} = change;
+    const find = (observation: CartReviewInput) => {
+      if (change.scope === 'cart') return observation;
+      if (change.scope === 'line') return observation.lines.find(row => row.lineRef === change.id);
+      return observation.variants.find(row => row.variantId === change.id);
+    };
+    const old = find(before);
+    const current = find(after);
+    const row = current ?? old;
+    const variantId = row && 'variantId' in row ? row.variantId : undefined;
+    const display = (record: typeof row): string | undefined => {
+      if (!record) return 'Absent';
+      if (field === 'added' || field === 'removed') return 'Present';
+      if (['cartRef', 'source', 'context', 'configurationHash'].includes(field)) return undefined;
+      const value: unknown = record[field as keyof typeof record];
+      if (typeof value === 'object' && value !== null && 'amount' in value && 'currencyCode' in value)
+        return String(value.currencyCode) + ' ' + String(value.amount);
+      if (field === 'quantityRule' && 'quantityRule' in record) {
+        const rule = record.quantityRule;
+        return 'Minimum ' + rule.minimum + ', maximum ' + (rule.maximum ?? 'unlimited') + ', increment ' + rule.increment;
+      }
+      return String(value);
+    };
+    const prior = display(old);
+    const next = display(current);
+    return Object.freeze({scope, field, ...(variantId && {variantId}),
+      ...(prior !== undefined && {before: prior}), ...(next !== undefined && {after: next})});
+  });
+  return Object.freeze({stage: 'error', code: 'stale', changes: Object.freeze(buyerChanges)});
 }
 
 // This object owns exactly one fixture cart per session in this worker lifetime.
@@ -138,38 +171,6 @@ export function createFixtureAuthority(options: {
     finally {if (reserved && session?.phase === 'preparing') session.phase = 'idle';}
   }
 
-  function stale(changes: readonly CartReviewChange[], before: CartReviewInput, after: CartReviewInput): Failure {
-    const buyerChanges = changes.map((change): BuyerChange => {
-      const {scope, field} = change;
-      const find = (observation: CartReviewInput) => {
-        if (change.scope === 'cart') return observation;
-        if (change.scope === 'line') return observation.lines.find(row => row.lineRef === change.id);
-        return observation.variants.find(row => row.variantId === change.id);
-      };
-      const old = find(before);
-      const current = find(after);
-      const row = current ?? old;
-      const variantId = row && 'variantId' in row ? row.variantId : undefined;
-      const display = (record: typeof row): string | undefined => {
-        if (!record) return 'Absent';
-        if (field === 'added' || field === 'removed') return 'Present';
-        if (['cartRef', 'source', 'context', 'configurationHash'].includes(field)) return undefined;
-        const value: unknown = record[field as keyof typeof record];
-        if (typeof value === 'object' && value !== null && 'amount' in value && 'currencyCode' in value)
-          return String(value.currencyCode) + ' ' + String(value.amount);
-        if (field === 'quantityRule' && 'quantityRule' in record) {
-          const rule = record.quantityRule;
-          return 'Minimum ' + rule.minimum + ', maximum ' + (rule.maximum ?? 'unlimited') + ', increment ' + rule.increment;
-        }
-        return String(value);
-      };
-      const prior = display(old);
-      const next = display(current);
-      return Object.freeze({scope, field, ...(variantId && {variantId}),
-        ...(prior !== undefined && {before: prior}), ...(next !== undefined && {after: next})});
-    });
-    return Object.freeze({stage: 'error', code: 'stale', changes: Object.freeze(buyerChanges)});
-  }
   async function confirmCart(id: string, token: string): Promise<CartView> {
     const session = sessions.get(id);
     const review = session?.review;
@@ -186,7 +187,7 @@ export function createFixtureAuthority(options: {
       const fresh = await session.provider.read(review.proposal);
       const result = await revalidateCartReview(review.baseline, fresh, policy());
       if (!result.ok) return fail('stale');
-      if (result.status === 'changed') return stale(result.changes, review.baseline, fresh);
+      if (result.status === 'changed') return staleCartReview(result.changes, review.baseline, fresh);
       if (clock() >= review.first.expiresAt) return fail('expired');
       session.attempted.set(review.proposal.proposalId, review.proposal.expiresAt);
       dispatched = true;
@@ -220,7 +221,7 @@ export function createFixtureAuthority(options: {
       const {review: fresh, url} = await session.provider.checkout(review.proposal);
       const result = await revalidateCartReview(review.baseline, fresh, policy());
       if (!result.ok) return fail('stale');
-      if (result.status === 'changed') return stale(result.changes, review.baseline, fresh);
+      if (result.status === 'changed') return staleCartReview(result.changes, review.baseline, fresh);
       const link = new URL(url);
       if (link.protocol !== 'https:' || link.host !== options.checkoutHost || link.username || link.password) return fail('invalid');
       if (clock() >= review.second.expiresAt) return fail('expired');

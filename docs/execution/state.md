@@ -70,7 +70,13 @@ fresh public-clone demo, and passing Linux CI. No live-store or release acceptan
 
 ## Next bounded work
 
-PC-11 supplies an offline-tested Storefront cart service and a single-host durable operation ledger. [Live integration](../live-integration.md) describes the remaining server wiring and real store acceptance.
+The [fixture demo](../../media/proof-cart-fixture.mp4) and README GIF merged
+in [PR #19](https://github.com/zemeng2015/proof-cart/pull/19).
+[PC-11](https://github.com/zemeng2015/proof-cart/pull/20) added the Storefront
+cart transport and durable single-host SQLite ledger. PC-12 connects them to
+the buyer-facing routes. The browser integration uses a mock Shopify transport.
+The [local Storefront guide](../live-integration.md) describes the live setup.
+Next comes the release evidence matrix and an authorized development-store journey.
 
 Historical PC-02 checks were retained under `.local/proposal-*.log`:
 124 tests across nine files, typecheck, lint, and coverage pass. Pinned additions
@@ -88,7 +94,7 @@ foundation checks, not full-flow browser/release evidence.
 - The corrected local body bridge and worker form limits must retain their
   dev/preview byte-integrity and negative-path tests when more actions are added.
 - Name remains provisional; basic public collision checks are not trademark clearance.
-- Choose server session and atomic one-time consumption/idempotency storage before M2.
+- The local Node host keeps session reviews in memory and reservations in SQLite. Restart closes existing buyer sessions while preserving operation fences.
 - Shopify credentials and an authorized development store are needed for live evidence.
 - Optional LLM, UCP, Functions, and deployment are deferred.
 - The fixture path must remain credential-free; never bypass confirmation to unblock progress.

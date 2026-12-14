@@ -1,5 +1,5 @@
 import {useEffect, useRef, type ReactNode} from 'react';
-import {Link, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation} from 'react-router';
+import {Link, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useRouteLoaderData} from 'react-router';
 import {useNonce} from '@shopify/hydrogen';
 import type {Route} from './+types/root';
 import {RouteError} from './components/route-error';
@@ -18,6 +18,7 @@ export function loader({context}: Route.LoaderArgs) {
 
 export function Layout({children}: {children: ReactNode}) {
   const nonce = useNonce();
+  const shell = useRouteLoaderData<typeof loader>('root');
   return (
     <html lang="en">
       <head>
@@ -31,7 +32,7 @@ export function Layout({children}: {children: ReactNode}) {
         <div className="site-shell">
           <header className="site-header">
             <Link className="brand" to="/" aria-label="Proof Cart home"><span className="brand-mark" aria-hidden="true">p.</span>Proof Cart</Link>
-            <nav aria-label="Main navigation"><Link to="/catalog">Search</Link><Link to="/plan">Plan</Link></nav><span className="preview-badge"><span aria-hidden="true">●</span> Fixture preview</span>
+            <nav aria-label="Main navigation"><Link to="/catalog">Search</Link><Link to="/plan">Plan</Link></nav><span className="preview-badge"><span aria-hidden="true">●</span> {shell?.mode === 'storefront' ? 'Development store' : 'Fixture preview'}</span>
           </header>
           <main id="main-content" tabIndex={-1}>{children}</main>
           <footer className="site-footer"><p>Agent recommends. Buyer decides. Shopify completes checkout.</p><p>Independent reference project · Not affiliated with Shopify</p></footer>

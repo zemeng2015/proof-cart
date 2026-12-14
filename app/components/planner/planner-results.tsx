@@ -88,7 +88,7 @@ function Candidate({candidate, result, handle}: {candidate: PlannerCandidate; re
   </article>;
 }
 export function PlannerResults({result, handles = {}}: {result: Success; handles?: Record<string, string>}) {
-  return <><p>Sorted by merchandise subtotal, then stable product and variant order. Each proposal is a separate alternative.</p><p className="quiet-note">Synthetic evidence retrieved <EvidenceTime value={result.snapshot.observation.fetchedAt} />.</p>
+  return <><p>Sorted by merchandise subtotal, then stable product and variant order. Each proposal is a separate alternative.</p><p className="quiet-note">{result.snapshot.observation.source.kind === 'fixture' ? 'Synthetic' : 'Storefront'} evidence retrieved <EvidenceTime value={result.snapshot.observation.fetchedAt} />.</p>
     {result.notices.length > 0 && <p className="notice">Only the retrieved products and variants were considered. More may exist.</p>}
     {result.candidates.length ? <><div className="product-grid">{result.candidates.map(candidate => <Candidate key={candidate.variantId} candidate={candidate} result={result} handle={handles[candidate.variantId]} />)}</div><p><Link className="secondary-button" to={selectionUrl('/compare', result.candidates.map(candidate => candidate.productId))}>Compare these products</Link></p></> : <div className="empty-state"><h3>No eligible alternatives.</h3><p>Try a different search or adjust your quantity, budget, material, or currency.</p></div>}
     {result.exclusions.length > 0 && <details className="exclusion-list"><summary>Why other variants were not selected ({result.exclusions.length})</summary><ul>{result.exclusions.map(exclusion => {

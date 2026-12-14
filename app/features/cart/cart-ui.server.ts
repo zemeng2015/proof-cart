@@ -3,11 +3,12 @@ import {createFixtureAuthority, type CartView} from './fixture-authority.server'
 import {createFixtureCart, FIXTURE_CHECKOUT_HOST} from './fixture-cart.server';
 
 type Plan = Extract<PlannerResult, {ok: true}>;
-type Receipt = {proposal: Plan['candidates'][number]['proposal']; snapshot: Plan['snapshot']};
-type Session = {expires: number; receipts: Map<string, Receipt>};
+type Receipt = {proposal: Plan['candidates'][number]['proposal']; snapshot: Plan['snapshot']; variantId: string; label?: string};
+type Session = {expires: number; receipts: Map<string, Receipt>; labels: Map<string, string>};
 const COOKIE = '__Host-proof-cart-session';
 const SESSION_MS = 15 * 60_000;
 const SESSION_CAP = 128;
+const MAX_LABELS_PER_SESSION = 100;
 
 function sessionFrom(request: Request) {
   const keys = (request.headers.get('Cookie') ?? '').split(';')
@@ -29,27 +30,30 @@ export function createCartForms(authority: Pick<ReturnType<typeof createFixtureA
     purge(time);
     const headers = new Headers({'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'});
     const handles: Record<string, string> = {};
-    if (plan.candidates.length === 0) return {headers, handles};
     let key = sessionFrom(request);
     let session = sessions.get(key);
+    // A new plan replaces all earlier choices even if no alternatives qualify.
+    session?.receipts.clear();
+    if (plan.candidates.length === 0) return {headers, handles};
     if (!session) {
       if (sessions.size >= SESSION_CAP) return {headers, handles};
       key = crypto.randomUUID();
-      session = {expires: time + SESSION_MS, receipts: new Map()};
+      session = {expires: time + SESSION_MS, receipts: new Map(), labels: new Map()};
       sessions.set(key, session);
       headers.set('Set-Cookie', COOKIE + '=' + key + '; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=900');
     }
-    // Only the most recent plan's choices are actionable in this session.
-    session.receipts.clear();
-    for (const {proposal, variantId} of plan.candidates) {
+    for (const {proposal, productId, variantId} of plan.candidates) {
       const handle = crypto.randomUUID();
-      session.receipts.set(handle, {proposal, snapshot: plan.snapshot});
+      const product = plan.snapshot.observation.products.find(item => item.id === productId);
+      const variant = product?.variants.find(item => item.id === variantId);
+      const label = product && variant ? product.title + ' · ' + variant.title : undefined;
+      session.receipts.set(handle, {proposal, snapshot: plan.snapshot, variantId, ...(label && {label})});
       handles[variantId] = handle;
     }
     return {headers, handles};
   }
 
-  async function submit(request: Request): Promise<{status: number; view: CartView}> {
+  async function submit(request: Request): Promise<{status: number; view: CartView; labels?: Record<string, string>}> {
     const fail = (status: number, code: 'invalid' | 'expired' | 'unavailable' = 'invalid') =>
       ({status, view: {stage: 'error' as const, code}});
     if (request.method !== 'POST' || request.headers.get('Origin') !== new URL(request.url).origin) return fail(403);
@@ -58,13 +62,22 @@ export function createCartForms(authority: Pick<ReturnType<typeof createFixtureA
     const key = sessionFrom(request);
     const session = sessions.get(key);
     if (!session) return fail(403);
+    const present = (view: CartView) => {
+      if (view.stage === 'error') return {status: 409, view};
+      if (view.stage === 'handoff') return {status: 200, view};
+      const labels = Object.fromEntries(view.lines.flatMap(({variantId}) => {
+        const label = session.labels.get(variantId);
+        return label ? [[variantId, label]] : [];
+      }));
+      return {status: 200, view, labels};
+    };
     try {
       const form = await request.formData();
       const action = form.get('action');
       if (action === 'refresh') {
         if ([...form.keys()].length !== 1) return fail(400);
         const view = await authority.refreshCart(key);
-        return {status: view.stage === 'error' ? 409 : 200, view};
+        return present(view);
       }
       if (action !== 'review' && action !== 'apply' && action !== 'handoff') return fail(400);
       const name = action === 'review' ? 'handle' : 'token';
@@ -77,12 +90,17 @@ export function createCartForms(authority: Pick<ReturnType<typeof createFixtureA
         if (!receipt) return fail(409);
         if (time >= receipt.proposal.expiresAt) return fail(409, 'expired');
         view = await authority.prepare(key, receipt.proposal, receipt.snapshot);
+        if (view.stage === 'review' && receipt.label) {
+          session.labels.delete(receipt.variantId);
+          session.labels.set(receipt.variantId, receipt.label);
+          if (session.labels.size > MAX_LABELS_PER_SESSION) session.labels.delete(session.labels.keys().next().value!);
+        }
       } else if (action === 'apply') {
         view = await authority.confirmCart(key, value);
       } else {
         view = await authority.confirmCheckout(key, value);
       }
-      return {status: view.stage === 'error' ? 409 : 200, view};
+      return present(view);
     } catch {
       return fail(503, 'unavailable');
     }
