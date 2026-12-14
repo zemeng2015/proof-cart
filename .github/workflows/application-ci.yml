@@ -12,7 +12,8 @@ permissions:
 jobs:
   fixture:
     name: Build and verify the offline fixture shell
-    runs-on: ubuntu-latest
+    # Keep the host aligned with the pinned Playwright browser support matrix.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       PROOF_CART_MODE: fixture

@@ -62,6 +62,11 @@ Primary findings: [Zod](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5),
 [sharp](https://github.com/advisories/GHSA-wq5f-xc86-pv6w).
 The audit describes known advisories at check time, not a general security proof.
 
+The first Linux run passed installation, audit, codegen, types, lint, coverage,
+and build, then failed to install Chromium because `ubuntu-latest` resolved to
+Ubuntu 26.04, unsupported by pinned Playwright 1.58.2. Application CI now pins
+the supported Ubuntu 24.04 image; no verification step was removed.
+
 ## Accessibility and visual inspection
 
 The native dialog is labeled and modal. Chromium checks keyboard opening, initial

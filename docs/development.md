@@ -76,6 +76,11 @@ screenshots, JSON output, and an HTML report are retained locally in ignored
 logs are separate from Playwright's output directory so browser startup cannot
 clear them.
 
+Application CI uses Ubuntu 24.04, supported by the pinned Playwright 1.58.2
+dependency installer. The floating `ubuntu-latest` runner moved to Ubuntu 26.04
+and failed before browser installation on December 14; pinning the supported
+host keeps the full runtime and browser checks enabled.
+
 These checks establish only the foundation behavior they exercise. They do not
 establish catalog evidence coverage, mutation safety, release-level keyboard
 coverage, live Storefront behavior, or the v0.1 performance/accessibility targets.
