@@ -2,15 +2,24 @@ import {data, useFetcher} from 'react-router';
 import {useEffect, useRef} from 'react';
 import type {Route} from './+types/plan';
 import {submitPlannerForm} from '../features/planner/planner-ui.server';
+import {cartForms} from '../features/cart/cart-ui.server';
 import {PlannerResults} from '../components/planner/planner-results';
 
 export const meta: Route.MetaFunction = () => [{title: 'Find considered alternatives — Proof Cart'}];
+export const headers: Route.HeadersFunction = ({actionHeaders}) => {
+  const result = new Headers(actionHeaders);
+  result.set('Cache-Control', 'no-store');
+  result.set('Referrer-Policy', 'no-referrer');
+  return result;
+};
 export function loader() {return null;}
 export async function action({request}: Route.ActionArgs) {
   let form: FormData;
   try {form = await request.formData();} catch {return data({ok: false as const, status: 400, message: 'The form could not be read. Please try again.'}, {status: 400});}
   const result = await submitPlannerForm(form);
-  return data(result, {status: result.ok ? 200 : result.status});
+  if (!result.ok) return data(result, {status: result.status, headers: {'Cache-Control': 'no-store'}});
+  const {headers, handles} = cartForms.publish(request, result.result);
+  return data({...result, handles}, {headers});
 }
 export default function Plan({actionData}: Route.ComponentProps) {
   const fetcher = useFetcher<typeof action>();
@@ -27,6 +36,6 @@ export default function Plan({actionData}: Route.ComponentProps) {
       <div className="form-field"><label htmlFor="plan-material">Exact material (optional)</label><input id="plan-material" name="material" maxLength={80} aria-describedby="material-hint" /><p id="material-hint" className="quiet-note">For example, Cotton or Glazed ceramic. Unknown material will not match.</p></div>
       <div className="query-field"><button type="submit" className="button-link" disabled={pending}>Find alternatives</button><p className="quiet-note">Synthetic fixture preview. This search cannot change a cart or open checkout.</p></div>
     </fetcher.Form><p role="status">{pending ? 'Checking product facts and preparing alternatives…' : result?.ok ? `${result.result.candidates.length} ${result.result.candidates.length === 1 ? 'alternative' : 'alternatives'} prepared.` : ''}</p>
-    {result && !pending ? <section className="planner-output" aria-labelledby="plan-result-title"><h2 id="plan-result-title" ref={heading} tabIndex={-1}>{result.ok ? 'Your considered alternatives.' : 'Check your request.'}</h2>{result.ok ? <PlannerResults result={result.result} /> : <p className="notice" role="alert">{result.message}</p>}</section> : !pending && <div className="empty-state"><h2>Start with what matters to you.</h2><p>Search by product or material. Price, availability, and missing information will stay visible.</p></div>}
+    {result && !pending ? <section className="planner-output" aria-labelledby="plan-result-title"><h2 id="plan-result-title" ref={heading} tabIndex={-1}>{result.ok ? 'Your considered alternatives.' : 'Check your request.'}</h2>{result.ok ? <PlannerResults result={result.result} handles={result.handles} /> : <p className="notice" role="alert">{result.message}</p>}</section> : !pending && <div className="empty-state"><h2>Start with what matters to you.</h2><p>Search by product or material. Price, availability, and missing information will stay visible.</p></div>}
   </section>;
 }

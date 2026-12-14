@@ -1,4 +1,4 @@
-import {Link} from 'react-router';
+import {Form, Link} from 'react-router';
 import type {PlannerCandidate, PlannerResult, ExclusionCode, PlannerExclusion} from '../../features/planner/planner';
 import {resolveFactEvidence} from '../../features/catalog/evidence-view';
 import {compareMoney, multiplyMoney} from '../../features/catalog/money';
@@ -55,7 +55,7 @@ function ExclusionReason({exclusion, result}: {exclusion: PlannerExclusion; resu
   const factual = ['material_mismatch', 'unavailable', 'insufficient_inventory', 'quantity_rule_violation', 'currency_mismatch', 'over_budget'].includes(code);
   return <>{factual ? proof && supported ? <>{exclusions[code]}<EvidenceDrawer label="exclusion reason" evidence={proof} /></> : 'Unknown · exclusion evidence unavailable' : exclusions[code] ?? 'The available facts could not support a valid proposal.'}</>;
 }
-function Candidate({candidate, result}: {candidate: PlannerCandidate; result: Success}) {
+function Candidate({candidate, result, handle}: {candidate: PlannerCandidate; result: Success; handle: string | undefined}) {
   const product = result.snapshot.observation.products.find(product => product.id === candidate.productId);
   const variant = product?.variants.find(variant => variant.id === candidate.variantId);
   if (!product || !variant) return <article className="product-card"><h2>Product facts unavailable.</h2><p>Run a new search to retrieve the facts.</p></article>;
@@ -83,13 +83,14 @@ function Candidate({candidate, result}: {candidate: PlannerCandidate; result: Su
       return <li key={notice.code}>{notice.code === 'inventory_unknown' ? 'Inventory is unknown. This does not establish stock.' : notice.code === 'backorder_status_unknown' ? 'Backorder status is unknown.' : proof ? <>Marked as backordered in the retrieved evidence.<EvidenceDrawer label="backorder" evidence={proof} /></> : 'Unknown · backorder evidence unavailable'}</li>;
     })}</ul>}
     <section className="proposal-preview" aria-label={`Proposal for ${product.title}`}><h3>Proposal preview</h3><p className="proposal-total">{verifiedTotal ? `${verifiedTotal.currencyCode} ${verifiedTotal.amount}` : 'Unknown · subtotal could not be verified'}</p><p>Merchandise subtotal for {result.intent.quantity}. Excludes tax and shipping.</p>{verifiedTotal && <p className="quiet-note">Calculated from the sourced unit price × your quantity.</p>}<p className="quiet-note">Valid for review until <EvidenceTime value={candidate.proposal.expiresAt} />. Run a new search after this time.</p><p>Proposal only. No cart has been changed.</p></section>
+    {verifiedTotal && handle && <Form method="post" action="/cart"><input type="hidden" name="action" value="review" /><input type="hidden" name="handle" value={handle} /><button className="button-link" type="submit">Review {product.title} for cart</button></Form>}
     <Link to={selectionUrl(`/products/${encodeURIComponent(product.id)}`, result.candidates.map(candidate => candidate.productId))}>View all product facts</Link>
   </article>;
 }
-export function PlannerResults({result}: {result: Success}) {
+export function PlannerResults({result, handles = {}}: {result: Success; handles?: Record<string, string>}) {
   return <><p>Sorted by merchandise subtotal, then stable product and variant order. Each proposal is a separate alternative.</p><p className="quiet-note">Synthetic evidence retrieved <EvidenceTime value={result.snapshot.observation.fetchedAt} />.</p>
     {result.notices.length > 0 && <p className="notice">Only the retrieved products and variants were considered. More may exist.</p>}
-    {result.candidates.length ? <><div className="product-grid">{result.candidates.map(candidate => <Candidate key={candidate.variantId} candidate={candidate} result={result} />)}</div><p><Link className="secondary-button" to={selectionUrl('/compare', result.candidates.map(candidate => candidate.productId))}>Compare these products</Link></p></> : <div className="empty-state"><h3>No eligible alternatives.</h3><p>Try a different search or adjust your quantity, budget, material, or currency.</p></div>}
+    {result.candidates.length ? <><div className="product-grid">{result.candidates.map(candidate => <Candidate key={candidate.variantId} candidate={candidate} result={result} handle={handles[candidate.variantId]} />)}</div><p><Link className="secondary-button" to={selectionUrl('/compare', result.candidates.map(candidate => candidate.productId))}>Compare these products</Link></p></> : <div className="empty-state"><h3>No eligible alternatives.</h3><p>Try a different search or adjust your quantity, budget, material, or currency.</p></div>}
     {result.exclusions.length > 0 && <details className="exclusion-list"><summary>Why other variants were not selected ({result.exclusions.length})</summary><ul>{result.exclusions.map(exclusion => {
       const product = result.snapshot.observation.products.find(product => product.id === exclusion.productId);
       const variant = product?.variants.find(variant => variant.id === exclusion.variantId);

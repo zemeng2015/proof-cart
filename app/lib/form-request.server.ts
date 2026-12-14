@@ -8,16 +8,16 @@ function failure(status: number): Response {
   });
 }
 
-export function isReadOnlyForm(request: Request): boolean {
-  return request.method === 'POST' && ['/compare', '/compare.data', '/plan', '/plan.data'].includes(new URL(request.url).pathname);
+export function isApplicationForm(request: Request): boolean {
+  return request.method === 'POST' && ['/compare', '/compare.data', '/plan', '/plan.data', '/cart', '/cart.data'].includes(new URL(request.url).pathname);
 }
 
-/** Read-only comparison and planning forms still have an explicit origin, type, and body boundary.
- * This is not buyer approval authority and does not enable any commerce writes.
+/** Every application form passes the same origin, type, size, and deadline checks.
+ * The cart action independently verifies the session and action-bound approval.
  */
-export async function prepareReadOnlyForm(request: Request): Promise<Request | Response> {
+export async function prepareApplicationForm(request: Request): Promise<Request | Response> {
   const url = new URL(request.url);
-  if (!isReadOnlyForm(request)) return failure(405);
+  if (!isApplicationForm(request)) return failure(405);
   if (request.headers.get('Origin') !== url.origin) return failure(403);
   if (!/^application\/x-www-form-urlencoded(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get('Content-Type') ?? '')) return failure(415);
   const declared = request.headers.get('Content-Length');

@@ -10,14 +10,13 @@ It is not affiliated with or endorsed by Shopify.
 
 ## Status
 
-**M1 in progress: fixture catalog preview.** Search synthetic products, inspect
+**M2 in development.** Search synthetic products, inspect
 variant facts and their evidence, and compare up to three products. The application
 uses SSR, loaders, and a read-only comparison form action. Fixture and typed
 Storefront adapters exist; live mode is not connected to the routes yet.
 The Plan page accepts structured preferences and shows up to three alternatives,
 exact proposal subtotals, unknowns, and sourced reasons. Evidence drawers expose
-the observed values and provenance. Cart actions and checkout handoff remain
-unimplemented. See the [planner contract](docs/planner.md).
+the observed values and provenance. The fixture cart has separate confirmations for adding lines and requesting a checkout link. See the [planner contract](docs/planner.md).
 No live-store or release claim is made.
 
 Follow the [roadmap](docs/roadmap.md), [execution state](docs/execution/state.md),
