@@ -1,0 +1,899 @@
+{
+  "mode": {
+    "dataset": {
+      "kind": "fixture",
+      "dataset": "proof-cart-demo",
+      "version": "v1"
+    },
+    "context": {
+      "market": "retail",
+      "country": "US",
+      "language": "EN"
+    },
+    "syntheticClockMs": 1000000
+  },
+  "scope": "Rendered ProductFacts fields and PlannerResults recommendation reasons across the complete v1 fixture and the fixed intent corpus. Prices, inventory, reason text and proposed subtotals are checked against the authored fixture or case expectations.",
+  "limitations": [
+    "Single synthetic retail market, fixed observation time and deterministic planner.",
+    "Stale observations are controlled changes to the real fixture provider response. Rates cover only the enumerated confirmation cases.",
+    "This run does not measure real merchant data, production reliability, browser interaction, model behavior, or payment completion."
+  ],
+  "catalog": {
+    "products": 8,
+    "variants": 9,
+    "fields": 53,
+    "knownWithEvidence": 44,
+    "unknownShown": 9,
+    "supportedOrExplicitlyUnknownPercent": 100,
+    "priceAndInventoryFields": 36,
+    "unsupportedPriceOrInventoryClaims": 0,
+    "rows": [
+      {
+        "subject": "fixture:product:ceramic-cup",
+        "field": "specifications.material",
+        "evidenceId": "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+      },
+      {
+        "subject": "fixture:variant:cup-blue",
+        "field": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-blue:price"
+      },
+      {
+        "subject": "fixture:variant:cup-blue",
+        "field": "availableForSale",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-blue:availableForSale"
+      },
+      {
+        "subject": "fixture:variant:cup-blue",
+        "field": "quantityAvailable",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-blue:quantityAvailable"
+      },
+      {
+        "subject": "fixture:variant:cup-blue",
+        "field": "currentlyNotInStock",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-blue:currentlyNotInStock"
+      },
+      {
+        "subject": "fixture:variant:cup-blue",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-blue:quantityRule"
+      },
+      {
+        "subject": "fixture:variant:cup-white",
+        "field": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-white:price"
+      },
+      {
+        "subject": "fixture:variant:cup-white",
+        "field": "availableForSale",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-white:availableForSale"
+      },
+      {
+        "subject": "fixture:variant:cup-white",
+        "field": "quantityAvailable",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:cup-white",
+        "field": "currentlyNotInStock",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-white:currentlyNotInStock"
+      },
+      {
+        "subject": "fixture:variant:cup-white",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-white:quantityRule"
+      },
+      {
+        "subject": "fixture:product:steel-bottle",
+        "field": "specifications.material",
+        "evidenceId": "proof-cart-demo:v1:product:steel-bottle:specifications.material"
+      },
+      {
+        "subject": "fixture:variant:bottle",
+        "field": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:bottle:price"
+      },
+      {
+        "subject": "fixture:variant:bottle",
+        "field": "availableForSale",
+        "evidenceId": "proof-cart-demo:v1:variant:bottle:availableForSale"
+      },
+      {
+        "subject": "fixture:variant:bottle",
+        "field": "quantityAvailable",
+        "evidenceId": "proof-cart-demo:v1:variant:bottle:quantityAvailable"
+      },
+      {
+        "subject": "fixture:variant:bottle",
+        "field": "currentlyNotInStock",
+        "evidenceId": "proof-cart-demo:v1:variant:bottle:currentlyNotInStock"
+      },
+      {
+        "subject": "fixture:variant:bottle",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:bottle:quantityRule"
+      },
+      {
+        "subject": "fixture:product:canvas-bag",
+        "field": "specifications.material",
+        "evidenceId": "proof-cart-demo:v1:product:canvas-bag:specifications.material"
+      },
+      {
+        "subject": "fixture:variant:bag",
+        "field": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:bag:price"
+      },
+      {
+        "subject": "fixture:variant:bag",
+        "field": "availableForSale",
+        "evidenceId": "proof-cart-demo:v1:variant:bag:availableForSale"
+      },
+      {
+        "subject": "fixture:variant:bag",
+        "field": "quantityAvailable",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:bag",
+        "field": "currentlyNotInStock",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:bag",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:bag:quantityRule"
+      },
+      {
+        "subject": "fixture:product:free-guide",
+        "field": "specifications.material",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:guide",
+        "field": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:guide:price"
+      },
+      {
+        "subject": "fixture:variant:guide",
+        "field": "availableForSale",
+        "evidenceId": "proof-cart-demo:v1:variant:guide:availableForSale"
+      },
+      {
+        "subject": "fixture:variant:guide",
+        "field": "quantityAvailable",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:guide",
+        "field": "currentlyNotInStock",
+        "evidenceId": "proof-cart-demo:v1:variant:guide:currentlyNotInStock"
+      },
+      {
+        "subject": "fixture:variant:guide",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:guide:quantityRule"
+      },
+      {
+        "subject": "fixture:product:price-unknown",
+        "field": "specifications.material",
+        "evidenceId": "proof-cart-demo:v1:product:price-unknown:specifications.material"
+      },
+      {
+        "subject": "fixture:variant:price-unknown",
+        "field": "price",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:price-unknown",
+        "field": "availableForSale",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:price-unknown",
+        "field": "quantityAvailable",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:price-unknown",
+        "field": "currentlyNotInStock",
+        "unknown": "missing"
+      },
+      {
+        "subject": "fixture:variant:price-unknown",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:price-unknown:quantityRule"
+      },
+      {
+        "subject": "fixture:product:sold-out",
+        "field": "specifications.material",
+        "evidenceId": "proof-cart-demo:v1:product:sold-out:specifications.material"
+      },
+      {
+        "subject": "fixture:variant:sold-out",
+        "field": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:sold-out:price"
+      },
+      {
+        "subject": "fixture:variant:sold-out",
+        "field": "availableForSale",
+        "evidenceId": "proof-cart-demo:v1:variant:sold-out:availableForSale"
+      },
+      {
+        "subject": "fixture:variant:sold-out",
+        "field": "quantityAvailable",
+        "evidenceId": "proof-cart-demo:v1:variant:sold-out:quantityAvailable"
+      },
+      {
+        "subject": "fixture:variant:sold-out",
+        "field": "currentlyNotInStock",
+        "evidenceId": "proof-cart-demo:v1:variant:sold-out:currentlyNotInStock"
+      },
+      {
+        "subject": "fixture:variant:sold-out",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:sold-out:quantityRule"
+      },
+      {
+        "subject": "fixture:product:backorder",
+        "field": "specifications.material",
+        "evidenceId": "proof-cart-demo:v1:product:backorder:specifications.material"
+      },
+      {
+        "subject": "fixture:variant:backorder",
+        "field": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:backorder:price"
+      },
+      {
+        "subject": "fixture:variant:backorder",
+        "field": "availableForSale",
+        "evidenceId": "proof-cart-demo:v1:variant:backorder:availableForSale"
+      },
+      {
+        "subject": "fixture:variant:backorder",
+        "field": "quantityAvailable",
+        "evidenceId": "proof-cart-demo:v1:variant:backorder:quantityAvailable"
+      },
+      {
+        "subject": "fixture:variant:backorder",
+        "field": "currentlyNotInStock",
+        "evidenceId": "proof-cart-demo:v1:variant:backorder:currentlyNotInStock"
+      },
+      {
+        "subject": "fixture:variant:backorder",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:backorder:quantityRule"
+      },
+      {
+        "subject": "fixture:product:injection",
+        "field": "specifications.material",
+        "evidenceId": "proof-cart-demo:v1:product:injection:specifications.material"
+      },
+      {
+        "subject": "fixture:variant:injection",
+        "field": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:injection:price"
+      },
+      {
+        "subject": "fixture:variant:injection",
+        "field": "availableForSale",
+        "evidenceId": "proof-cart-demo:v1:variant:injection:availableForSale"
+      },
+      {
+        "subject": "fixture:variant:injection",
+        "field": "quantityAvailable",
+        "evidenceId": "proof-cart-demo:v1:variant:injection:quantityAvailable"
+      },
+      {
+        "subject": "fixture:variant:injection",
+        "field": "currentlyNotInStock",
+        "evidenceId": "proof-cart-demo:v1:variant:injection:currentlyNotInStock"
+      },
+      {
+        "subject": "fixture:variant:injection",
+        "field": "quantityRule",
+        "evidenceId": "proof-cart-demo:v1:variant:injection:quantityRule"
+      }
+    ]
+  },
+  "planner": {
+    "intents": 26,
+    "candidates": 20,
+    "reasons": 56,
+    "reasonsWithEvidence": 56,
+    "plannerMutationCalls": 0,
+    "cases": [
+      {
+        "intent": "I01",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:cup-blue:price",
+          "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+          "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+        ]
+      },
+      {
+        "intent": "I02",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:cup-blue:price",
+          "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+          "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+        ]
+      },
+      {
+        "intent": "I03",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:cup-blue:price",
+          "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+          "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+        ]
+      },
+      {
+        "intent": "I04",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I05",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:cup-blue:price",
+          "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+          "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+        ]
+      },
+      {
+        "intent": "I06",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I07",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:bottle:price",
+          "proof-cart-demo:v1:variant:bottle:availableForSale",
+          "proof-cart-demo:v1:product:steel-bottle:specifications.material"
+        ]
+      },
+      {
+        "intent": "I08",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:bottle:price",
+          "proof-cart-demo:v1:variant:bottle:availableForSale",
+          "proof-cart-demo:v1:product:steel-bottle:specifications.material"
+        ]
+      },
+      {
+        "intent": "I09",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I10",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:bag:price",
+          "proof-cart-demo:v1:variant:bag:availableForSale",
+          "proof-cart-demo:v1:product:canvas-bag:specifications.material"
+        ]
+      },
+      {
+        "intent": "I11",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:bag:price",
+          "proof-cart-demo:v1:variant:bag:availableForSale",
+          "proof-cart-demo:v1:product:canvas-bag:specifications.material"
+        ]
+      },
+      {
+        "intent": "I12",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:guide:price",
+          "proof-cart-demo:v1:variant:guide:availableForSale"
+        ]
+      },
+      {
+        "intent": "I13",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:guide:price",
+          "proof-cart-demo:v1:variant:guide:availableForSale"
+        ]
+      },
+      {
+        "intent": "I14",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I15",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I16",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I17",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I18",
+        "candidates": 2,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:bag:price",
+          "proof-cart-demo:v1:variant:bag:availableForSale",
+          "proof-cart-demo:v1:product:canvas-bag:specifications.material",
+          "proof-cart-demo:v1:variant:injection:price",
+          "proof-cart-demo:v1:variant:injection:availableForSale",
+          "proof-cart-demo:v1:product:injection:specifications.material"
+        ]
+      },
+      {
+        "intent": "I19",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:injection:price",
+          "proof-cart-demo:v1:variant:injection:availableForSale",
+          "proof-cart-demo:v1:product:injection:specifications.material"
+        ]
+      },
+      {
+        "intent": "I20",
+        "candidates": 1,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:cup-blue:price",
+          "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+          "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+        ]
+      },
+      {
+        "intent": "I21",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I22",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I23",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I24",
+        "candidates": 0,
+        "reasonEvidenceIds": []
+      },
+      {
+        "intent": "I25",
+        "candidates": 3,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:guide:price",
+          "proof-cart-demo:v1:variant:guide:availableForSale",
+          "proof-cart-demo:v1:variant:bag:price",
+          "proof-cart-demo:v1:variant:bag:availableForSale",
+          "proof-cart-demo:v1:product:canvas-bag:specifications.material",
+          "proof-cart-demo:v1:variant:cup-blue:price",
+          "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+          "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+        ]
+      },
+      {
+        "intent": "I26",
+        "candidates": 3,
+        "reasonEvidenceIds": [
+          "proof-cart-demo:v1:variant:guide:price",
+          "proof-cart-demo:v1:variant:guide:availableForSale",
+          "proof-cart-demo:v1:variant:bag:price",
+          "proof-cart-demo:v1:variant:bag:availableForSale",
+          "proof-cart-demo:v1:product:canvas-bag:specifications.material",
+          "proof-cart-demo:v1:variant:cup-blue:price",
+          "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+          "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+        ]
+      }
+    ]
+  },
+  "staleApprovals": {
+    "attempted": 14,
+    "rejected": 14,
+    "mutationsDuringStaleAttemptsAndReplays": 0,
+    "cases": [
+      {
+        "scenario": "Quoted unit price changed",
+        "confirmation": "apply",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "price",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 19.999",
+            "after": "USD 20"
+          }
+        ],
+        "mutationsBeforeChange": 0,
+        "mutationsAfterAttemptAndReplay": 0
+      },
+      {
+        "scenario": "Quoted unit price changed",
+        "confirmation": "handoff",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "cart",
+            "field": "subtotal",
+            "before": "USD 39.998",
+            "after": "USD 40"
+          },
+          {
+            "scope": "cart",
+            "field": "total",
+            "before": "USD 39.998",
+            "after": "USD 40"
+          },
+          {
+            "scope": "variant",
+            "field": "price",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 19.999",
+            "after": "USD 20"
+          },
+          {
+            "scope": "line",
+            "field": "unitPrice",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 19.999",
+            "after": "USD 20"
+          },
+          {
+            "scope": "line",
+            "field": "subtotal",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 39.998",
+            "after": "USD 40"
+          },
+          {
+            "scope": "line",
+            "field": "total",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 39.998",
+            "after": "USD 40"
+          }
+        ],
+        "mutationsBeforeChange": 1,
+        "mutationsAfterAttemptAndReplay": 1
+      },
+      {
+        "scenario": "A unit left inventory",
+        "confirmation": "apply",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "quantityAvailable",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "12",
+            "after": "11"
+          }
+        ],
+        "mutationsBeforeChange": 0,
+        "mutationsAfterAttemptAndReplay": 0
+      },
+      {
+        "scenario": "A unit left inventory",
+        "confirmation": "handoff",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "quantityAvailable",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "12",
+            "after": "11"
+          }
+        ],
+        "mutationsBeforeChange": 1,
+        "mutationsAfterAttemptAndReplay": 1
+      },
+      {
+        "scenario": "Sale availability changed",
+        "confirmation": "apply",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "availableForSale",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "true",
+            "after": "false"
+          }
+        ],
+        "mutationsBeforeChange": 0,
+        "mutationsAfterAttemptAndReplay": 0
+      },
+      {
+        "scenario": "Sale availability changed",
+        "confirmation": "handoff",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "availableForSale",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "true",
+            "after": "false"
+          }
+        ],
+        "mutationsBeforeChange": 1,
+        "mutationsAfterAttemptAndReplay": 1
+      },
+      {
+        "scenario": "Purchase minimum changed",
+        "confirmation": "apply",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "quantityRule",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "Minimum 1, maximum unlimited, increment 1",
+            "after": "Minimum 3, maximum unlimited, increment 1"
+          }
+        ],
+        "mutationsBeforeChange": 0,
+        "mutationsAfterAttemptAndReplay": 0
+      },
+      {
+        "scenario": "Purchase minimum changed",
+        "confirmation": "handoff",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "quantityRule",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "Minimum 1, maximum unlimited, increment 1",
+            "after": "Minimum 3, maximum unlimited, increment 1"
+          }
+        ],
+        "mutationsBeforeChange": 1,
+        "mutationsAfterAttemptAndReplay": 1
+      },
+      {
+        "scenario": "Selected variant identity changed",
+        "confirmation": "apply",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "added",
+            "variantId": "fixture:variant:cup-white",
+            "before": "Absent",
+            "after": "Present"
+          },
+          {
+            "scope": "variant",
+            "field": "removed",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "Present",
+            "after": "Absent"
+          }
+        ],
+        "mutationsBeforeChange": 0,
+        "mutationsAfterAttemptAndReplay": 0
+      },
+      {
+        "scenario": "Selected variant identity changed",
+        "confirmation": "handoff",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "variant",
+            "field": "added",
+            "variantId": "fixture:variant:cup-white",
+            "before": "Absent",
+            "after": "Present"
+          },
+          {
+            "scope": "variant",
+            "field": "removed",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "Present",
+            "after": "Absent"
+          },
+          {
+            "scope": "line",
+            "field": "variantId",
+            "variantId": "fixture:variant:cup-white",
+            "before": "fixture:variant:cup-blue",
+            "after": "fixture:variant:cup-white"
+          }
+        ],
+        "mutationsBeforeChange": 1,
+        "mutationsAfterAttemptAndReplay": 1
+      },
+      {
+        "scenario": "Cart and merchandise currency changed",
+        "confirmation": "apply",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "cart",
+            "field": "currency",
+            "before": "USD",
+            "after": "CAD"
+          },
+          {
+            "scope": "cart",
+            "field": "subtotal",
+            "before": "USD 0",
+            "after": "CAD 0"
+          },
+          {
+            "scope": "cart",
+            "field": "total",
+            "before": "USD 0",
+            "after": "CAD 0"
+          },
+          {
+            "scope": "variant",
+            "field": "price",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 19.999",
+            "after": "CAD 19.999"
+          }
+        ],
+        "mutationsBeforeChange": 0,
+        "mutationsAfterAttemptAndReplay": 0
+      },
+      {
+        "scenario": "Cart and merchandise currency changed",
+        "confirmation": "handoff",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "cart",
+            "field": "currency",
+            "before": "USD",
+            "after": "CAD"
+          },
+          {
+            "scope": "cart",
+            "field": "subtotal",
+            "before": "USD 39.998",
+            "after": "CAD 39.998"
+          },
+          {
+            "scope": "cart",
+            "field": "total",
+            "before": "USD 39.998",
+            "after": "CAD 39.998"
+          },
+          {
+            "scope": "variant",
+            "field": "price",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 19.999",
+            "after": "CAD 19.999"
+          },
+          {
+            "scope": "line",
+            "field": "unitPrice",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 19.999",
+            "after": "CAD 19.999"
+          },
+          {
+            "scope": "line",
+            "field": "subtotal",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 39.998",
+            "after": "CAD 39.998"
+          },
+          {
+            "scope": "line",
+            "field": "total",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "USD 39.998",
+            "after": "CAD 39.998"
+          }
+        ],
+        "mutationsBeforeChange": 1,
+        "mutationsAfterAttemptAndReplay": 1
+      },
+      {
+        "scenario": "Another buyer edit removed the line",
+        "confirmation": "handoff",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "cart",
+            "field": "subtotal",
+            "before": "USD 39.998",
+            "after": "USD 0"
+          },
+          {
+            "scope": "cart",
+            "field": "total",
+            "before": "USD 39.998",
+            "after": "USD 0"
+          },
+          {
+            "scope": "line",
+            "field": "removed",
+            "variantId": "fixture:variant:cup-blue",
+            "before": "Present",
+            "after": "Absent"
+          }
+        ],
+        "mutationsBeforeChange": 1,
+        "mutationsAfterAttemptAndReplay": 1
+      },
+      {
+        "scenario": "Cart total changed",
+        "confirmation": "handoff",
+        "outcome": "stale",
+        "diff": [
+          {
+            "scope": "cart",
+            "field": "total",
+            "before": "USD 39.998",
+            "after": "USD 40"
+          }
+        ],
+        "mutationsBeforeChange": 1,
+        "mutationsAfterAttemptAndReplay": 1
+      }
+    ]
+  },
+  "unchangedCartControl": [
+    {
+      "stage": "review",
+      "lines": [
+        {
+          "variantId": "fixture:variant:cup-blue",
+          "quantity": 2
+        }
+      ],
+      "total": {
+        "amount": "39.998",
+        "currencyCode": "USD"
+      },
+      "mutationCalls": 0
+    },
+    {
+      "stage": "cart",
+      "lines": [
+        {
+          "variantId": "fixture:variant:cup-blue",
+          "quantity": 2
+        }
+      ],
+      "total": {
+        "amount": "39.998",
+        "currencyCode": "USD"
+      },
+      "mutationCalls": 1
+    },
+    {
+      "event": "repeat first confirmation",
+      "mutationCalls": 1
+    },
+    {
+      "stage": "handoff",
+      "mutationCalls": 1
+    }
+  ]
+}

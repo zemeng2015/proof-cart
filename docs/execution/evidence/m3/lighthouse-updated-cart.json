@@ -1,0 +1,107 @@
+{
+  "sourceRevision": "d0312a4db2a6dfba48a57ff7ca405a690d2bfbe6",
+  "environment": "Built credential-free fixture on Windows x64 loopback",
+  "browser": "Chrome/158.0.8127.108",
+  "state": "Review your updated cart",
+  "samplesPerMode": 1,
+  "freshSessionPerJourney": true,
+  "snapshotMethod": "Lighthouse accessibility snapshot after clicking the actual confirmation button in the hydrated buyer journey.",
+  "navigationMethod": "Lighthouse mobile navigation via native POST of the rendered confirmation form. Test-only same-origin referrer mode permits Chromium to send its Origin on native form navigation. Session and cache retained. This measures SSR document performance, not client-side interaction latency.",
+  "timespanMethod": "Unmodified hydrated button click through the updated heading and two animation frames. Timespan score covers the interaction audits available to Lighthouse. Raw category scores use a 0 to 1 scale.",
+  "snapshot": {
+    "version": "13.8.0",
+    "recordedAt": "2026-12-14T16:04:44.68Z",
+    "gatherMode": "snapshot",
+    "formFactor": "mobile",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "scores": {
+      "accessibility": 100
+    },
+    "manualAccessibilityChecks": 10,
+    "failedAccessibilityAudits": [
+      "label-content-name-mismatch"
+    ],
+    "warnings": []
+  },
+  "interaction": {
+    "version": "13.8.0",
+    "recordedAt": "2026-12-14T16:04:41.594Z",
+    "gatherMode": "timespan",
+    "categoryScore": 1,
+    "metrics": {
+      "total-blocking-time": {
+        "value": 0,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.01352492582515041,
+        "unit": "unitless"
+      },
+      "interaction-to-next-paint": {
+        "value": 22.677,
+        "unit": "millisecond"
+      }
+    },
+    "warnings": []
+  },
+  "navigation": {
+    "version": "13.8.0",
+    "recordedAt": "2026-12-14T16:04:50.995Z",
+    "gatherMode": "navigation",
+    "formFactor": "mobile",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "accessibility": 100,
+      "performance": 100
+    },
+    "manualAccessibilityChecks": 10,
+    "failedAccessibilityAudits": [
+      "label-content-name-mismatch"
+    ],
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 943.5092,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 943.5092,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 0,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "speed-index": {
+        "value": 943.5092,
+        "unit": "millisecond"
+      }
+    },
+    "warnings": []
+  }
+}

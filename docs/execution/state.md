@@ -76,7 +76,7 @@ in [PR #19](https://github.com/zemeng2015/proof-cart/pull/19).
 cart transport and durable single-host SQLite ledger. PC-12 connects them to
 the buyer-facing routes. The browser integration uses a mock Shopify transport.
 The [local Storefront guide](../live-integration.md) describes the live setup.
-Next comes the release evidence matrix and an authorized development-store journey.
+The [release matrix](release-matrix.md) records fixture results, raw evidence and the remaining authorized development-store journey.
 
 Historical PC-02 checks were retained under `.local/proposal-*.log`:
 124 tests across nine files, typecheck, lint, and coverage pass. Pinned additions
