@@ -33,7 +33,7 @@ The long-running development goal is active. Repository creation is only M0.
   Evidence dialogs and read-only planning passed independent review, 374 unit
   checks, five worker tests, and 17 Chromium tests. The repaired dependency
   graph passed audit on Windows and in [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49323388567).
-- PC-08 completed the [local M1 rehearsal](acceptance-pc08.md). Linux CI gates integration.
+- PC-08 passed independent review and [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49325206875) and merged in [PR #16](https://github.com/zemeng2015/proof-cart/pull/16). See the [M1 rehearsal](acceptance-pc08.md).
 - M2 cart confirmation and M3 release proof remain open.
 - Repository: https://github.com/zemeng2015/proof-cart (public; verified).
 - Default/integration branch: `main`; later feature branches use `codex/`.
@@ -69,10 +69,7 @@ fresh public-clone demo, and passing Linux CI. No live-store or release acceptan
 
 ## Next bounded work
 
-[PC-08](https://github.com/zemeng2015/proof-cart/issues/8): with PC-07 remote
-checks and merge complete, rehearse the complete M1 fixture slice, record its acceptance
-evidence and limitations, and address any failed gates before tagging M1.
-Live Storefront verification remains unresolved.
+The next M2 slice implements and tests the commercial facts comparison described in [ADR 0003](../adr/0003-cart-review-and-operation-binding.md). Live Storefront validation still requires an authorized development store.
 
 Historical PC-02 checks were retained under `.local/proposal-*.log`:
 124 tests across nine files, typecheck, lint, and coverage pass. Pinned additions
