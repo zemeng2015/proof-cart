@@ -1,0 +1,9 @@
+{
+  "revision": "41f8d9ef29d936117eafc9819b742d40c135b46e",
+  "start": "2026-12-14T15:37:13.4649439+00:00",
+  "ready": "2026-12-14T15:40:16.2613748+00:00",
+  "elapsedSeconds": 182.7964309,
+  "cache": "existing npm cache",
+  "criterion": "HTTP 200 /plan with shopping intent form",
+  "port": 4183
+}

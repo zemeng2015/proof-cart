@@ -1,0 +1,24 @@
+{
+  "lighthouseVersion": "13.8.0",
+  "requestedUrl": "http://127.0.0.1:4183/",
+  "fetchTime": "2026-12-14T15:40:20.942Z",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "categories": {
+    "accessibility": 1,
+    "performance": 1
+  },
+  "audits": {
+    "largest-contentful-paint": {
+      "score": 1,
+      "displayMode": "numeric",
+      "numericValue": 759.4674
+    },
+    "label-content-name-mismatch": {
+      "score": 0,
+      "displayMode": "binary",
+      "numericValue": null
+    }
+  },
+  "rawReportSha256": "A889965CEABC321585A5E57138688FCA55BC9B51172D0554FFFAC172CC871BF8"
+}
