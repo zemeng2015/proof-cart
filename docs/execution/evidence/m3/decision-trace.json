@@ -1,0 +1,250 @@
+{
+  "mode": {
+    "dataset": {
+      "kind": "fixture",
+      "dataset": "proof-cart-demo",
+      "version": "v1"
+    },
+    "context": {
+      "market": "retail",
+      "country": "US",
+      "language": "EN"
+    },
+    "syntheticClockMs": 1000000
+  },
+  "intent": {
+    "query": "cup",
+    "currency": "USD",
+    "quantity": 2
+  },
+  "toolTrace": [
+    {
+      "call": 1,
+      "tool": "search",
+      "outcome": "ok"
+    }
+  ],
+  "recommendation": {
+    "productId": "fixture:product:ceramic-cup",
+    "variantId": "fixture:variant:cup-blue",
+    "reasons": [
+      {
+        "code": "price",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-blue:price"
+      },
+      {
+        "code": "availability",
+        "evidenceId": "proof-cart-demo:v1:variant:cup-blue:availableForSale"
+      },
+      {
+        "code": "material",
+        "evidenceId": "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+      }
+    ]
+  },
+  "proposal": {
+    "schemaVersion": 1,
+    "proposalId": "pc-2dee26549148e0422552fba9e2b959d18fd9735995e576d8766706037faa1c40",
+    "action": "add_lines",
+    "lines": [
+      {
+        "variantId": "fixture:variant:cup-blue",
+        "quantity": 2
+      }
+    ],
+    "rationaleEvidenceIds": [
+      "proof-cart-demo:v1:variant:cup-blue:price",
+      "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+      "proof-cart-demo:v1:variant:cup-blue:quantityRule",
+      "proof-cart-demo:v1:variant:cup-blue:quantityAvailable",
+      "proof-cart-demo:v1:variant:cup-blue:currentlyNotInStock",
+      "proof-cart-demo:v1:product:ceramic-cup:specifications.material"
+    ],
+    "currency": "USD",
+    "priceSnapshotHash": "fb01d3c3e7ec064f83bd5f3300518dd687aba272014a56de8b42e416c2423a4d",
+    "expiresAt": 1060000
+  },
+  "evidence": [
+    {
+      "id": "proof-cart-demo:v1:product:ceramic-cup:specifications.material",
+      "subject": {
+        "kind": "product",
+        "id": "fixture:product:ceramic-cup"
+      },
+      "fieldPath": "specifications.material",
+      "value": "Glazed ceramic",
+      "source": {
+        "kind": "fixture",
+        "dataset": "proof-cart-demo",
+        "version": "v1"
+      },
+      "context": {
+        "market": "retail",
+        "country": "US",
+        "language": "EN"
+      },
+      "fetchedAt": 1000000
+    },
+    {
+      "id": "proof-cart-demo:v1:variant:cup-blue:price",
+      "subject": {
+        "kind": "variant",
+        "id": "fixture:variant:cup-blue"
+      },
+      "fieldPath": "price",
+      "value": {
+        "amount": "19.999",
+        "currencyCode": "USD"
+      },
+      "source": {
+        "kind": "fixture",
+        "dataset": "proof-cart-demo",
+        "version": "v1"
+      },
+      "context": {
+        "market": "retail",
+        "country": "US",
+        "language": "EN"
+      },
+      "fetchedAt": 1000000
+    },
+    {
+      "id": "proof-cart-demo:v1:variant:cup-blue:availableForSale",
+      "subject": {
+        "kind": "variant",
+        "id": "fixture:variant:cup-blue"
+      },
+      "fieldPath": "availableForSale",
+      "value": true,
+      "source": {
+        "kind": "fixture",
+        "dataset": "proof-cart-demo",
+        "version": "v1"
+      },
+      "context": {
+        "market": "retail",
+        "country": "US",
+        "language": "EN"
+      },
+      "fetchedAt": 1000000
+    },
+    {
+      "id": "proof-cart-demo:v1:variant:cup-blue:currentlyNotInStock",
+      "subject": {
+        "kind": "variant",
+        "id": "fixture:variant:cup-blue"
+      },
+      "fieldPath": "currentlyNotInStock",
+      "value": false,
+      "source": {
+        "kind": "fixture",
+        "dataset": "proof-cart-demo",
+        "version": "v1"
+      },
+      "context": {
+        "market": "retail",
+        "country": "US",
+        "language": "EN"
+      },
+      "fetchedAt": 1000000
+    },
+    {
+      "id": "proof-cart-demo:v1:variant:cup-blue:quantityAvailable",
+      "subject": {
+        "kind": "variant",
+        "id": "fixture:variant:cup-blue"
+      },
+      "fieldPath": "quantityAvailable",
+      "value": 12,
+      "source": {
+        "kind": "fixture",
+        "dataset": "proof-cart-demo",
+        "version": "v1"
+      },
+      "context": {
+        "market": "retail",
+        "country": "US",
+        "language": "EN"
+      },
+      "fetchedAt": 1000000
+    },
+    {
+      "id": "proof-cart-demo:v1:variant:cup-blue:quantityRule",
+      "subject": {
+        "kind": "variant",
+        "id": "fixture:variant:cup-blue"
+      },
+      "fieldPath": "quantityRule",
+      "value": {
+        "minimum": 1,
+        "maximum": null,
+        "increment": 1
+      },
+      "source": {
+        "kind": "fixture",
+        "dataset": "proof-cart-demo",
+        "version": "v1"
+      },
+      "context": {
+        "market": "retail",
+        "country": "US",
+        "language": "EN"
+      },
+      "fetchedAt": 1000000
+    }
+  ],
+  "confirmations": [
+    {
+      "stage": "review",
+      "lines": [
+        {
+          "variantId": "fixture:variant:cup-blue",
+          "quantity": 2
+        }
+      ],
+      "total": {
+        "amount": "39.998",
+        "currencyCode": "USD"
+      },
+      "mutationCalls": 0
+    },
+    {
+      "stage": "cart",
+      "lines": [
+        {
+          "variantId": "fixture:variant:cup-blue",
+          "quantity": 2
+        }
+      ],
+      "total": {
+        "amount": "39.998",
+        "currencyCode": "USD"
+      },
+      "mutationCalls": 1
+    },
+    {
+      "event": "repeat first confirmation",
+      "mutationCalls": 1
+    },
+    {
+      "stage": "handoff",
+      "mutationCalls": 1
+    }
+  ],
+  "changedPriceBranch": {
+    "scenario": "Quoted unit price changed",
+    "confirmation": "apply",
+    "outcome": "stale",
+    "diff": [
+      {
+        "scope": "variant",
+        "field": "price",
+        "variantId": "fixture:variant:cup-blue",
+        "before": "USD 19.999",
+        "after": "USD 20"
+      }
+    ],
+    "mutationsBeforeChange": 0,
+    "mutationsAfterAttemptAndReplay": 0
+  }
+}

@@ -18,7 +18,7 @@ The credential-free fixture runs locally. The [Storefront preview](docs/live-int
 uses the same routes with the official Shopify API and a durable SQLite cart ledger.
 A real development-store checkout handoff is pending for v0.1.0.
 
-Follow the [roadmap](docs/roadmap.md), [execution state](docs/execution/state.md),
+See the [release verification matrix](docs/execution/release-matrix.md) for measured results and the pending live checks. Follow the [roadmap](docs/roadmap.md), [execution state](docs/execution/state.md),
 and [GitHub issues](https://github.com/zemeng2015/proof-cart/issues).
 Accepted foundation: [PC-01 verification](docs/execution/acceptance-pc01.md).
 The [M1 rehearsal](docs/execution/acceptance-pc08.md) covers a fresh public clone, the keyboard shopping journey and two Lighthouse measurements.

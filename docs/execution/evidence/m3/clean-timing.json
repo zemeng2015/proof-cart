@@ -1,0 +1,44 @@
+{
+  "revision": "30c4acabe3e8983e4b0901bd27e355f336d149a1",
+  "publicBranch": "codex/pc12-live-host",
+  "startedAtUtc": "2026-12-14T16:06:09.305Z",
+  "environment": {
+    "os": "Windows",
+    "arch": "x64",
+    "node": "24.20.0",
+    "npm": "11.11.0",
+    "browser": "Chromium 145.0.7632.6",
+    "packageInstallation": "Fresh node_modules and existing npm cache",
+    "browserInstallation": "Preinstalled Playwright Chromium"
+  },
+  "commands": [
+    "git clone --branch codex/pc12-live-host --single-branch https://github.com/zemeng2015/proof-cart.git",
+    "git checkout --detach 30c4acabe3e8983e4b0901bd27e355f336d149a1",
+    "npm run setup",
+    "npm run demo:fixture -- --port 42879"
+  ],
+  "phasesSeconds": {
+    "publicCloneAndRevisionCheck": 0.888,
+    "lockfileInstallAndToolVersionChecks": 10.82,
+    "fixtureBuildAndPlannerReady": 18.878,
+    "browserJourneyToVisibleCheckoutLink": 1.481,
+    "explicitOpenOfSyntheticDestination": 0.652
+  },
+  "totalSecondsToVisibleCheckoutLink": 32.067,
+  "totalSecondsToOpenedFixtureDestination": 32.719,
+  "journey": {
+    "query": "cup",
+    "item": "Ceramic Cup",
+    "quantity": 1,
+    "estimatedTotal": {
+      "currencyCode": "USD",
+      "amount": "19.999"
+    },
+    "beforeAddition": "No checkout link",
+    "afterAddition": "Updated cart visible with no checkout link",
+    "afterHandoffConfirmation": "Fixture checkout link visible",
+    "afterBuyerOpensLink": "Playwright fulfilled one navigation to the synthetic destination locally",
+    "unexpectedExternalRequests": 0
+  },
+  "scope": "One clean public clone with cached packages and browser on Windows. Measured from clone start through the buyer actions. No Shopify credentials or checkout service were used."
+}
