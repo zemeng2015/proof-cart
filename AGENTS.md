@@ -45,9 +45,9 @@ with actual worker tests whenever the framework graph changes.
 The local fixture transport buffers and forwards complete bodies with a 64 KiB
 limit and a five-second deadline, and closes body-bearing connections. Preserve
 the actual Oxygen dev/preview byte-integrity, concurrency, and failure tests when
-changing it. The deployed worker independently bounds comparison forms and checks
-their origin and content type. Only POST /compare, /compare.data, /plan, and
-/plan.data are accepted; these read-only actions are not cart authorization. Never infer body forwarding from
+changing it. The worker independently bounds application forms and checks
+their origin and content type. Only POST /compare, /compare.data, /plan,
+/plan.data, /cart, and /cart.data are accepted. Cart actions require separate server authorization. Verify body forwarding independently of
 405 rejection tests alone.
 
 Creating this public repository and its initial issues is authorized. Do not publish private data. Deployment and live-store work need the applicable environment and authorization; never infer permission to make purchases or contact third parties.

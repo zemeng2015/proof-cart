@@ -34,7 +34,8 @@ The long-running development goal is active. Repository creation is only M0.
   checks, five worker tests, and 17 Chromium tests. The repaired dependency
   graph passed audit on Windows and in [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49323388567).
 - PC-08 passed independent review and [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49325206875) and merged in [PR #16](https://github.com/zemeng2015/proof-cart/pull/16). See the [M1 rehearsal](acceptance-pc08.md).
-- M2 cart confirmation and M3 release proof remain open.
+- M1 was tagged [v0.0.1](https://github.com/zemeng2015/proof-cart/tree/v0.0.1) at the reviewed rehearsal merge.
+- PC-09 commercial revalidation passed independent review and [Linux CI](https://github.com/zemeng2015/proof-cart/actions/runs/49326125504) and merged in [PR #17](https://github.com/zemeng2015/proof-cart/pull/17). PC-10 integrates the two confirmations with the fixture cart.
 - Repository: https://github.com/zemeng2015/proof-cart (public; verified).
 - Default/integration branch: `main`; later feature branches use `codex/`.
 

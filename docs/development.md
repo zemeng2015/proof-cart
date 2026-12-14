@@ -2,7 +2,7 @@
 
 Proof Cart implements a fixture-only Hydrogen/React Router storefront with
 catalog search, detail, comparison, deterministic planning, and evidence dialogs.
-Cart actions and checkout are still future work. A typed Storefront catalog
+Two buyer confirmations exercise an in-memory fixture cart and synthetic checkout handoff. A typed Storefront catalog
 adapter exists with offline contract checks; live routing is not enabled.
 
 ## Start the credential-free preview
@@ -149,7 +149,7 @@ the checked-in types offline. See [the adapter contract](storefront.md).
 ## Request and data boundary
 
 GET and HEAD enter the application router. POST is accepted only for `/compare`
-and `/compare.data`, plus `/plan` and `/plan.data`: the worker requires an exact same-origin Origin header,
+and `/compare.data`, `/plan` and `/plan.data`, or `/cart` and `/cart.data`. The worker requires an exact same-origin Origin header,
 urlencoded UTF-8 content, and a complete body of at most 64 KiB within five
 seconds. Other methods/routes retain HTTP 405. The comparison action only
 validates product selection and refreshes catalog facts; it grants no cart

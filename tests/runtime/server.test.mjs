@@ -104,13 +104,15 @@ async function checkPlanningAction(base, signal) {
         let text = '';
         response.setEncoding('utf8'); response.on('data', chunk => {text += chunk;});
         response.once('error', reject);
-        response.once('end', () => resolve({status: response.statusCode, text}));
+        response.once('end', () => resolve({status: response.statusCode, text, cache: response.headers['cache-control'], referrer: response.headers['referrer-policy']}));
       });
       request.once('error', reject);
       request.setTimeout(10_000, () => request.destroy(new Error('Planning request timed out.')));
       request.write(body.subarray(0, 11)); request.end(body.subarray(11));
     });
     assert.equal(result.status, 200);
+    assert.equal(result.cache, 'private, no-store');
+    assert.equal(result.referrer, 'no-referrer');
     assert.ok(result.text.includes('USD 39.998'));
     assert.ok(result.text.includes('Proposal only. No cart has been changed.'));
     assert.ok(!result.text.includes('RUNTIME_ENV_SECRET_MARKER'));
