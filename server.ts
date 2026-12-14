@@ -23,6 +23,11 @@ async function serve(request: Request, getContext: () => RouterContextProvider):
       privateResponse.headers.set('Referrer-Policy', 'same-origin');
       return privateResponse;
     }
+    if (['/compare', '/compare.data'].includes(new URL(request.url).pathname)) {
+      const comparison = new Response(response.body, response);
+      comparison.headers.set('Referrer-Policy', 'same-origin');
+      return comparison;
+    }
     return response;
   } catch (error: unknown) {
     const status = error instanceof ConfigurationError ? 503 : 500;

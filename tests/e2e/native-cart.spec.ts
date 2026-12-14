@@ -22,3 +22,11 @@ test('native forms complete both confirmations and omit the external checkout re
   await link.click();
   expect(externalVisits).toBe(1);
 });
+
+test('native comparison removal updates the selection', async ({page}) => {
+  await page.goto('/compare?productId=fixture:product:ceramic-cup&productId=fixture:product:canvas-bag');
+  await expect(page.getByRole('status')).toHaveText('2 of 3 products selected');
+  await page.getByRole('button', {name: 'Remove Ceramic Cup'}).click();
+  await expect(page.getByRole('status')).toHaveText('1 of 3 products selected');
+  expect(new URL(page.url()).searchParams.getAll('productId')).toEqual(['fixture:product:canvas-bag']);
+});
