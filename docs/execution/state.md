@@ -31,8 +31,9 @@ The long-running development goal is active. Repository creation is only M0.
   with independent review and passing Linux CI. See [verification](acceptance-pc06.md).
 - PC-07: planning form, proposal previews, and bound evidence drawers implemented
   on `codex/pc07-evidence-ui`. Functional local checks and independent review passed.
-  The December 14 dependency audit reports 41 vulnerabilities (including two
-  critical); dependency repair and renewed local/remote checks gate merge.
+  The December 14 dependency audit initially reported 41 vulnerabilities
+  (including two critical); the repaired graph now reports zero. Renewed
+  local/remote compatibility checks gate merge.
   See [verification](acceptance-pc07.md).
 - PC-08 and M2/M3: not implemented; no release is claimed.
 - Repository: https://github.com/zemeng2015/proof-cart (public; verified).

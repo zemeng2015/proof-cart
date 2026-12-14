@@ -21,7 +21,7 @@ Main-agent Windows checks, Node 24.20.0 and npm 11.19.0, December 14, 2026:
 | Check | Result |
 | --- | --- |
 | Unit/component/coverage suite | 374 passing tests across 21 files |
-| Aggregate branch coverage | 667/688 (96.94%); every per-file 85% gate passed |
+| Aggregate branch coverage | 669/692 (96.67%) after dependency refresh; every per-file 85% gate passed |
 | Evidence-binding helper | 23 tests; 104/108 branches (96.29%) |
 | Worker form boundary | 93.54% branches; now included in coverage gates |
 | Focused planning UI/drawer tests | 39 passed |
@@ -34,12 +34,33 @@ Raw output lives in `.local/pc07-*.log`, `coverage/`, `test-results/runtime/`,
 `test-results/playwright/`, and `playwright-report/`. The existing 26 intent and
 18 adversarial evaluations remain in the full suite with their JSON artifact.
 CI retains these artifacts; current-head remote checks gate integration.
-No dependencies were added or changed in this increment.
+The UI-only checkpoint `c60eed9` changed no dependencies and measured 667/688
+branches (96.94%). The table above records the subsequent refreshed toolchain.
 
 The December 14 audit of the existing lockfile failed with 41 vulnerabilities:
 14 moderate, 25 high, and two critical. Raw output is retained in
-`.local/pc07-audit.json`. This functional checkpoint is not approved for merge;
-a separate dependency repair and renewed compatibility checks are required.
+`.local/pc07-audit.json`. That checkpoint was withheld from merge. The subsequent
+dependency repair reports zero vulnerabilities in
+`.local/pc07-security-audit-final.json`, with byte-identical offline generated
+types. Fresh main-agent logs use `.local/pc07-refreshed-*.log`.
+
+Mini Oxygen moved from 4.2.2 to 4.4.0 because its old Miniflare 3 dependency
+retained vulnerable Zod 3; forcing Zod 4 into that runtime was not accepted.
+Hydrogen 2026.4.5 and API 2026-04 remain unchanged. Router, validation, build,
+test, and transitive security patches are exact-pinned in the lockfile; see
+[the dependency policy](../development.md#framework-lineage-and-dependency-policy).
+Scoped GraphQL utils 10-to-12 and minimatch 10-to-11 overrides were checked
+against consumer exports and exact code-generation parity. Fresh real worker
+tests verify both request framing modes, byte integrity, concurrency, limits,
+timeouts, safe logs, and comparison/planning actions through dev and preview.
+
+Primary findings: [Zod](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5),
+[GraphQL utils](https://github.com/advisories/GHSA-c4qx-w738-7hr3),
+[cross-spawn](https://github.com/advisories/GHSA-w3gc-668g-rf8f),
+[shell-quote](https://github.com/advisories/GHSA-pqg4-j6r4-53mv),
+[minimatch](https://github.com/advisories/GHSA-3924-r96c-gp9w), and
+[sharp](https://github.com/advisories/GHSA-wq5f-xc86-pv6w).
+The audit describes known advisories at check time, not a general security proof.
 
 ## Accessibility and visual inspection
 
